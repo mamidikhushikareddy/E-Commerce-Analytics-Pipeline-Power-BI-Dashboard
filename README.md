@@ -1,6 +1,8 @@
 # Product Pulse AI
 ### E-commerce analytics with Python and Power BI
 
+https://app.powerbi.com/groups/me/reports/8ad0fb95-f669-4c5c-8644-20005d3281d0?ctid=d4963ce2-af94-4122-95a9-644e8b01624d&pbi_source=linkShare
+
 I built Product Pulse AI on the Olist Brazilian marketplace data to answer four questions a retail team asks often: what changed, which products and markets drove it, how customers reacted, and whether the numbers can be trusted.
 
 A Python pipeline validates the raw files, builds a Parquet warehouse and analytical marts, and feeds an 11-page Power BI report.
