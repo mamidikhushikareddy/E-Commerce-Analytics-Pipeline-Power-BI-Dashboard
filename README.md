@@ -206,14 +206,7 @@ Follow the dataset provider's license and attribution terms if you redistribute 
 
 ## Power BI Dashboard
 
-The report file is `Product_Pulse_AI.pbix`. It is **not included in this repository** (it is untracked by Git). Add it under a `powerbi/` folder or link to it here once published.
-
-<!-- Add dashboard screenshots here:
-![Dashboard overview](docs/images/dashboard_overview.png)
--->
-
-The report opens in Power BI Desktop and refreshes successfully. Scheduled refresh and access controls have not been set up.
-
+The report file is `Product_Pulse_AI.pbix`. It is **not included in this repository** (it is untracked by Git). 
 ---
 
 ## Limitations
