@@ -1,0 +1,269 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 39.745806403261668,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1072.148521351334,
+            "y": -50
+          },
+          "nodeIndex": "dim_category",
+          "nodeLineageTag": "01003a5d-afcc-4666-a417-cb7b4d441691",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 550.35065278498655,
+            "y": 876.89446956631173
+          },
+          "nodeIndex": "dim_customer",
+          "nodeLineageTag": "4cb9218f-ced7-47f1-b21a-250c6738d522",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1306.148521351334,
+            "y": 415.45515509583947
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "2edfe8be-074a-4761-81c3-97fdd6051781",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 787.955233959812,
+            "y": 53.222447951739468
+          },
+          "nodeIndex": "dim_product",
+          "nodeLineageTag": "32828566-53d5-47c4-84d8-39ed8bfcf232",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 373.35826496172263,
+            "y": 12.95603007461682
+          },
+          "nodeIndex": "dim_seller",
+          "nodeLineageTag": "b036769b-f371-4c97-b02b-093a7dc51921",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 338.12952645150858,
+            "y": 548.95259141437236
+          },
+          "nodeIndex": "fact_order",
+          "nodeLineageTag": "41e78a06-de0f-43fd-9fcf-e19d824b9fc4",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 497.98871229357906,
+            "y": 244.43401850182795
+          },
+          "nodeIndex": "fact_order_item",
+          "nodeLineageTag": "35a9ef6c-4a23-4e45-8146-96dc4c93e23f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 170.85987583782389,
+            "y": 876.91031019167883
+          },
+          "nodeIndex": "fact_payment",
+          "nodeLineageTag": "8bc33190-3e8d-47a1-9757-5dcc5803caec",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 8.0113164375482029,
+            "y": 444.23338435393362
+          },
+          "nodeIndex": "fact_review",
+          "nodeLineageTag": "61361bd2-26e2-4966-9814-2d0718df9694",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1582.1372049137858,
+            "y": 415.45515509583947
+          },
+          "nodeIndex": "dim_review_date",
+          "nodeLineageTag": "fd2d8f07-3ae8-42a4-9bd8-83e4c41ddbdf",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1858.1258884762376,
+            "y": 511.45515509583947
+          },
+          "nodeIndex": "Measures (2)",
+          "nodeLineageTag": "e9aba13f-d41f-4287-8416-0ba108d3926d",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2134.1145720386894,
+            "y": 413.45515509583947
+          },
+          "nodeIndex": "mart_product_performance_daily",
+          "nodeLineageTag": "7faa31da-183d-4211-ac90-8ae0a25f8d3b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2410.1032556011414,
+            "y": 415.45515509583947
+          },
+          "nodeIndex": "mart_customer_performance_monthly",
+          "nodeLineageTag": "0db1cb01-35bd-45c0-87d8-1c40ecd85532",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2686.0919391635935,
+            "y": 413.45515509583947
+          },
+          "nodeIndex": "mart_market_performance_monthly",
+          "nodeLineageTag": "f74ad3b7-7ba1-4692-8acc-f4c6b53bf5d5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2962.0806227260455,
+            "y": 413.45515509583947
+          },
+          "nodeIndex": "revenue_decomposition_monthly",
+          "nodeLineageTag": "0cafab7c-8a26-44b9-ad4c-19eccc829130",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3238.0693062884975,
+            "y": 451.45515509583947
+          },
+          "nodeIndex": "revenue_forecast_monthly",
+          "nodeLineageTag": "96ec3025-805e-43f7-a4c3-69ceb09efc7e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3514.0579898509495,
+            "y": 413.45515509583947
+          },
+          "nodeIndex": "revenue_forecast_evaluation",
+          "nodeLineageTag": "ec519b94-aee3-403c-b611-373c9ee71dc2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3790.0466734134015,
+            "y": 413.45515509583947
+          },
+          "nodeIndex": "dq_results",
+          "nodeLineageTag": "b98b2fda-48b0-4e1f-a0c9-0e8dc5b61a03",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4066.0353569758536,
+            "y": 487.45515509583947
+          },
+          "nodeIndex": "Sales Metric",
+          "nodeLineageTag": "fb93cf68-f219-4f8d-adfd-8177a5b36cf7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 15.914411261292683,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

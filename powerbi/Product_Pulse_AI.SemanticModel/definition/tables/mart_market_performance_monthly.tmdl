@@ -1,0 +1,223 @@
+table mart_market_performance_monthly
+	lineageTag: f74ad3b7-7ba1-4692-8acc-f4c6b53bf5d5
+
+	measure 'Market Mart Orders' =
+			
+			SUM('mart_market_performance_monthly'[order_count])
+		formatString: 0
+		lineageTag: 069819a2-59f0-44a1-b44f-46773774636d
+
+	measure 'Market Mart Revenue' =
+			
+			SUM('mart_market_performance_monthly'[revenue])
+		lineageTag: 5cbc5f3e-65df-403d-93ba-76374cb956a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Market Mart Item Lines' =
+			
+			SUM('mart_market_performance_monthly'[item_line_count])
+		formatString: 0
+		lineageTag: e3dff608-7f36-423b-8d09-90414e8bf28e
+
+	measure 'Market Mart Customers' =
+			
+			SUM('mart_market_performance_monthly'[customer_count])
+		formatString: 0
+		lineageTag: 40337815-d8e5-4a04-b096-58bc740ca5f2
+
+	measure 'Market Mart Average Order Value' =
+			
+			DIVIDE([Market Mart Revenue], [Market Mart Orders], 0)
+		lineageTag: ec4031b6-4f02-4770-8ec6-a0efecae3c87
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Market Revenue per Customer' =
+			
+			DIVIDE([Market Mart Revenue], [Market Mart Customers], 0)
+		lineageTag: 90a00010-9b02-46ab-9f32-60142be64bc4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Market Orders per Customer' =
+			
+			DIVIDE([Market Mart Orders], [Market Mart Customers], 0)
+		lineageTag: c0458fd6-f3f9-4d94-b97b-70984ba3a8b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Market Revenue Share %' =
+			
+			DIVIDE(
+			    [Market Mart Revenue],
+			    CALCULATE(
+			        [Market Mart Revenue],
+			        REMOVEFILTERS('mart_market_performance_monthly'[customer_zip_code_prefix])
+			    ),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a188bdba-764a-4f4c-a4b2-06bca811a5ae
+
+	measure 'Market Revenue Change MoM' =
+			
+			VAR CurrentRevenue = [Market Mart Revenue]
+			VAR PriorRevenue =
+			    CALCULATE(
+			        [Market Mart Revenue],
+			        DATEADD(dim_date[date], -1, MONTH)
+			    )
+			RETURN
+			    CurrentRevenue - PriorRevenue
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1090b106-86f9-4d8d-af49-a1653bf11316
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Market Revenue Growth MoM %' =
+			
+			VAR CurrentRevenue = [Market Mart Revenue]
+			VAR PriorRevenue =
+			    CALCULATE(
+			        [Market Mart Revenue],
+			        DATEADD(dim_date[date], -1, MONTH)
+			    )
+			RETURN
+			    DIVIDE(
+			        CurrentRevenue - PriorRevenue,
+			        PriorRevenue,
+			        0
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 19f07321-5c36-4426-9bd0-cbcdcac84c97
+
+	measure 'Market Item Lines per Order' =
+			
+			DIVIDE(
+			    [Market Mart Item Lines],
+			    [Market Mart Orders],
+			    0
+			)
+		lineageTag: efe0a25d-5d5e-45bc-8b36-e9076a4ef3dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Market Revenue Concentration %' =
+			
+			
+			MAXX(
+			
+			    VALUES('mart_market_performance_monthly'[customer_zip_code_prefix]),
+			
+			    [Market Revenue Share %]
+			
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 67712566-7e44-40b7-be2e-99341ba027d3
+
+	column month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b12a10a2-34f4-4075-ad54-77e5667f6641
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: int64
+		formatString: 00000
+		lineageTag: fb2d10d1-cc77-4d04-a533-ec80cc0f5400
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b568ca40-b9fe-4704-bb00-d92eda9b01ed
+		summarizeBy: sum
+		sourceColumn: order_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 31bf421a-ab5c-4a36-a350-0ab766a0fad9
+		summarizeBy: sum
+		sourceColumn: item_line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3290ecec-3ca8-4277-87cf-9c19e08b6035
+		summarizeBy: none
+		sourceColumn: customer_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: 701b4518-b078-4245-a9b9-465cae39950d
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: bbb1c32f-11ac-4ded-b6e6-e8e5a98dad24
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_order_value
+		dataType: double
+		lineageTag: 64808409-b7ee-477a-8193-d5c80cb98498
+		summarizeBy: none
+		sourceColumn: avg_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column revenue_per_customer
+		dataType: double
+		lineageTag: 8902768e-2371-4855-bb07-a51206c9e0c3
+		summarizeBy: none
+		sourceColumn: revenue_per_customer
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_freight_per_order
+		dataType: double
+		lineageTag: bd7e115e-ac9a-4edb-a96e-3aa043532192
+		summarizeBy: none
+		sourceColumn: avg_freight_per_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition mart_market_performance_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\marts\mart_market_performance_monthly.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,173 @@
+table mart_customer_performance_monthly
+	lineageTag: 0db1cb01-35bd-45c0-87d8-1c40ecd85532
+
+	measure 'Customer Mart Revenue' =
+			
+			SUM ( 'mart_customer_performance_monthly'[revenue] )
+		lineageTag: 62c60e14-3ce1-40be-8dd3-ea138de286b7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Customer Mart Orders' =
+			
+			SUM ( 'mart_customer_performance_monthly'[order_count] )
+		formatString: 0
+		lineageTag: d5933ef0-90b9-4942-963b-27041a0fbe6f
+
+	measure 'Customer Mart Item Lines' =
+			
+			SUM ( 'mart_customer_performance_monthly'[item_line_count] )
+		formatString: 0
+		lineageTag: d6c29649-da08-4b11-9650-537713b9dd95
+
+	measure 'Customer Mart Average Order Value' =
+			
+			DIVIDE (
+			    [Customer Mart Revenue],
+			    [Customer Mart Orders],
+			    0
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: f0dd2c4d-31db-456c-a757-75d24e2666a9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Customer Mart Freight' =
+			
+			SUM (
+			    'mart_customer_performance_monthly'[freight_value]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: d0003ec6-a40c-4a05-a5f8-4067706da761
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Customer Mart Revenue per Order' =
+			
+			DIVIDE (
+			    [Customer Mart Revenue],
+			    [Customer Mart Orders],
+			    0
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: ff078d85-e00e-462b-9b3f-0c84c236a176
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Customer Mart Item Lines per Order' =
+			
+			DIVIDE (
+			    [Customer Mart Item Lines],
+			    [Customer Mart Orders],
+			    0
+			)
+		formatString: 0.00
+		lineageTag: 1b432633-7fc0-410a-9c1a-9c48b3676ee7
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Customer Mart Revenue Contribution %' =
+			
+			DIVIDE (
+			    [Customer Mart Revenue],
+			    CALCULATE (
+			        [Customer Mart Revenue],
+			        REMOVEFILTERS ( mart_customer_performance_monthly[customer_unique_id] ),
+			        REMOVEFILTERS ( mart_customer_performance_monthly[customer_status] )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 900921a6-c645-42f5-8bbb-e038dfab0e4c
+
+	column month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c4cf88ca-7ef7-431d-89a0-6dbafa6d3387
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 5cbabf24-e931-4083-ae1a-b539f3dd1cc6
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 581210e0-428e-41f0-b2ad-5617f15fb2a7
+		summarizeBy: sum
+		sourceColumn: order_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 524b064c-e92d-455f-bfa0-14a3fbc71c29
+		summarizeBy: sum
+		sourceColumn: item_line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: 81870588-6e83-47ea-b641-5a6d37cdf5a2
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 15cdbb47-26f9-4439-87fc-995f421aafbc
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_order_value
+		dataType: double
+		lineageTag: b6f631e6-1181-43ca-afef-59108f524168
+		summarizeBy: none
+		sourceColumn: avg_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_purchase_month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c8746c41-4520-4beb-a6f7-062cd70a7255
+		summarizeBy: none
+		sourceColumn: first_purchase_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_status
+		dataType: string
+		lineageTag: 4a6a8376-2528-4b7c-96dd-a980ce4a1696
+		summarizeBy: none
+		sourceColumn: customer_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_customer_performance_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\marts\mart_customer_performance_monthly.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

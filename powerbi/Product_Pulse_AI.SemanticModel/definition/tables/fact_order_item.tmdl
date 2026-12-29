@@ -1,0 +1,77 @@
+table fact_order_item
+	lineageTag: 35a9ef6c-4a23-4e45-8146-96dc4c93e23f
+
+	column order_id
+		dataType: string
+		lineageTag: 414a074a-e816-4b74-899c-9e05818ac1ce
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e6dfa15e-2b4b-4296-bad1-b0217c20e2a6
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 51c19945-7b4c-4897-87d8-609c6f506959
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 00c465f6-0bdb-42ac-9db6-1a33ada46927
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e965753e-0366-4241-ad33-d27e6a53db65
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 1a8ad4a8-28ef-449a-a235-e7e8a10ad748
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: ff09dffa-32fe-4199-97d8-4db9faa6c4b5
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_order_item = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\warehouse\fact_order_item.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,9 @@
+// Fixed monthly product query; use identical model data and filter context.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_date'[Month Year],
+    "Revenue", 'Measures (2)'[Product Mart Revenue],
+    "Revenue MoM", 'mart_product_performance_daily'[Product Revenue Change MoM],
+    "Prior Month Revenue", 'mart_product_performance_daily'[Product Mart Prior Month Revenue]
+)
+ORDER BY 'dim_date'[Month Year]

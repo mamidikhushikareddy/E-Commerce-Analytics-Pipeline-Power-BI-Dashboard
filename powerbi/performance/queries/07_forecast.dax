@@ -1,0 +1,11 @@
+// Actual / forecast / uncertainty at month grain, not across summed intervals.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'revenue_forecast_monthly'[month],
+    "Actual", 'revenue_forecast_monthly'[Actual Revenue],
+    "Forecast", 'revenue_forecast_monthly'[Forecast Revenue],
+    "Lower", 'revenue_forecast_monthly'[Forecast Lower Bound],
+    "Upper", 'revenue_forecast_monthly'[Forecast Upper Bound],
+    "Width", 'revenue_forecast_monthly'[Forecast Interval Width]
+)
+ORDER BY 'revenue_forecast_monthly'[month]

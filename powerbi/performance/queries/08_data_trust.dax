@@ -1,0 +1,10 @@
+EVALUATE
+ROW (
+    "Status", 'dq_results'[DQ Overall Status],
+    "Rules", 'dq_results'[DQ Rules],
+    "Passed", 'dq_results'[DQ Passed],
+    "Warnings", 'dq_results'[DQ Warnings],
+    "Critical Failures", 'dq_results'[DQ Critical Failures],
+    "Pass Rate", 'dq_results'[DQ Pass Rate],
+    "Affected Records", 'dq_results'[DQ Affected Records]
+)

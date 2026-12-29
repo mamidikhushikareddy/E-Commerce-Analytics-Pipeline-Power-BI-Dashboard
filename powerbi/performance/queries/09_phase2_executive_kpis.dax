@@ -1,0 +1,10 @@
+// Run against the upgraded local Power BI Desktop model.
+// Filter on dim_date or dim_category, if needed, using SUMMARIZECOLUMNS.
+EVALUATE
+ROW (
+    "Item revenue (BRL)", [Total Revenue],
+    "Orders with items", [Orders with Item Lines],
+    "Customers with items", [Customers with Item Lines],
+    "Item revenue per order (BRL)", [Item Revenue per Order],
+    "Item revenue per customer (BRL)", [Item Revenue per Customer]
+)

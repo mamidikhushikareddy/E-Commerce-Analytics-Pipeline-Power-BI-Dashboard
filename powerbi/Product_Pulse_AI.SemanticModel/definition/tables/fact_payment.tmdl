@@ -1,0 +1,59 @@
+table fact_payment
+	lineageTag: 8bc33190-3e8d-47a1-9757-5dcc5803caec
+
+	column order_id
+		dataType: string
+		lineageTag: 440b67be-a142-4831-b869-0d5759629efd
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_sequential
+		dataType: int64
+		formatString: 0
+		lineageTag: 7795bba5-80a9-4b53-83f6-eacff94471c9
+		summarizeBy: sum
+		sourceColumn: payment_sequential
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 70ed0ac0-fb84-4e5d-ac70-26169233ef67
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 27985ef2-a49d-4b41-aa7f-8496f32d624c
+		summarizeBy: sum
+		sourceColumn: payment_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_value
+		dataType: double
+		lineageTag: b55da917-8378-476c-a20c-8d341a3eca8f
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_payment = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\warehouse\fact_payment.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

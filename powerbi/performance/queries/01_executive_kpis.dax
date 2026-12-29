@@ -1,0 +1,10 @@
+// Existing report measure references; execute against original Power BI model.
+EVALUATE
+ROW (
+    "Revenue", 'Measures (2)'[Total Revenue],
+    "Orders", 'Measures (2)'[Total Orders],
+    "Customers", 'Measures (2)'[Total Customers],
+    "Item Lines", 'Measures (2)'[Total Item Lines],
+    "Freight", 'Measures (2)'[Total Freight],
+    "Average Order Value", 'Measures (2)'[Average Order Value]
+)

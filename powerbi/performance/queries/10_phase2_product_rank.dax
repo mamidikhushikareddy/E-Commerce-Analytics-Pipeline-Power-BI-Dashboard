@@ -1,0 +1,13 @@
+EVALUATE
+TOPN (
+    10,
+    SUMMARIZECOLUMNS (
+        dim_product[product_id],
+        "Revenue", [Product Mart Revenue],
+        "Order count", [Orders with Item Lines],
+        "Contribution", [Product Mart Revenue Contribution %]
+    ),
+    [Revenue], DESC,
+    dim_product[product_id], ASC
+)
+ORDER BY [Revenue] DESC

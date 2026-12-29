@@ -1,0 +1,10 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_review_date[year],
+    dim_review_date[month],
+    "Review count", [Total Reviews],
+    "Low rating count", [Low-Rating Reviews],
+    "Text review count", [Text-Bearing Reviews],
+    "Text share", [Review Text Coverage]
+)
+ORDER BY dim_review_date[year], dim_review_date[month]

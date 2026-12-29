@@ -1,0 +1,1435 @@
+{
+  "audit_version": 1,
+  "report": "Product_Pulse_AI.pbix",
+  "sha256": "dee7ab9a23a249df0a9346b32f40a8009407f878e5545f266d1bf1119e141bff",
+  "file_size_bytes": 43390678,
+  "density_limit": 15,
+  "page_count": 11,
+  "visual_count": 161,
+  "visual_types": {
+    "actionButton": 2,
+    "cardVisual": 87,
+    "clusteredBarChart": 4,
+    "clusteredColumnChart": 12,
+    "columnChart": 2,
+    "donutChart": 3,
+    "hundredPercentStackedBarChart": 1,
+    "lineChart": 24,
+    "lineStackedColumnComboChart": 1,
+    "listSlicer": 9,
+    "tableEx": 12,
+    "textbox": 4
+  },
+  "referenced_entities": [
+    "Measures (2)",
+    "dim_category",
+    "dim_date",
+    "dim_product",
+    "dim_review_date",
+    "dq_results",
+    "fact_review",
+    "mart_customer_performance_monthly",
+    "mart_market_performance_monthly",
+    "mart_product_performance_daily",
+    "revenue_decomposition_monthly",
+    "revenue_forecast_evaluation",
+    "revenue_forecast_monthly"
+  ],
+  "referenced_measures": [
+    [
+      "Measures (2)",
+      "Average Order Value"
+    ],
+    [
+      "Measures (2)",
+      "Average Review Score"
+    ],
+    [
+      "Measures (2)",
+      "Low-Rating Review Rate"
+    ],
+    [
+      "Measures (2)",
+      "Low-Rating Review Rate Change MoM"
+    ],
+    [
+      "Measures (2)",
+      "Low-Rating Reviews"
+    ],
+    [
+      "Measures (2)",
+      "Product Mart Average Order Value"
+    ],
+    [
+      "Measures (2)",
+      "Product Mart Freight"
+    ],
+    [
+      "Measures (2)",
+      "Product Mart Item Lines"
+    ],
+    [
+      "Measures (2)",
+      "Product Mart Orders"
+    ],
+    [
+      "Measures (2)",
+      "Product Mart Revenue"
+    ],
+    [
+      "Measures (2)",
+      "Product Mart Revenue Contribution %"
+    ],
+    [
+      "Measures (2)",
+      "Product Mart Revenue Rank"
+    ],
+    [
+      "Measures (2)",
+      "Product Mart Revenue per Item Line"
+    ],
+    [
+      "Measures (2)",
+      "Revenue per Customer"
+    ],
+    [
+      "Measures (2)",
+      "Review Count Change MoM"
+    ],
+    [
+      "Measures (2)",
+      "Review Count Growth MoM"
+    ],
+    [
+      "Measures (2)",
+      "Review Score Change MoM"
+    ],
+    [
+      "Measures (2)",
+      "Review Text Coverage"
+    ],
+    [
+      "Measures (2)",
+      "Review Text Coverage Change MoM"
+    ],
+    [
+      "Measures (2)",
+      "Text-Bearing Reviews"
+    ],
+    [
+      "Measures (2)",
+      "Total Customers"
+    ],
+    [
+      "Measures (2)",
+      "Total Freight"
+    ],
+    [
+      "Measures (2)",
+      "Total Item Lines"
+    ],
+    [
+      "Measures (2)",
+      "Total Orders"
+    ],
+    [
+      "Measures (2)",
+      "Total Revenue"
+    ],
+    [
+      "Measures (2)",
+      "Total Reviews"
+    ],
+    [
+      "dq_results",
+      "DQ Affected Records"
+    ],
+    [
+      "dq_results",
+      "DQ Critical Failures"
+    ],
+    [
+      "dq_results",
+      "DQ Overall Status"
+    ],
+    [
+      "dq_results",
+      "DQ Pass Rate"
+    ],
+    [
+      "dq_results",
+      "DQ Passed"
+    ],
+    [
+      "dq_results",
+      "DQ Rules"
+    ],
+    [
+      "dq_results",
+      "DQ Warning Rate"
+    ],
+    [
+      "dq_results",
+      "DQ Warnings"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "Customer Mart Average Order Value"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "Customer Mart Freight"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "Customer Mart Item Lines"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "Customer Mart Item Lines per Order"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "Customer Mart Orders"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "Customer Mart Revenue"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "Customer Mart Revenue Contribution %"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "Customer Mart Revenue per Order"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Item Lines per Order"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Mart Average Order Value"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Mart Customers"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Mart Item Lines"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Mart Orders"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Mart Revenue"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Orders per Customer"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Revenue Concentration %"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Revenue Growth MoM %"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Revenue Share %"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "Market Revenue per Customer"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Current Product Revenue Change MoM"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Current Product Revenue Decline Streak"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Latest Product Revenue"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Product Mart Freight-to-Revenue Ratio"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Product Mart Item Lines per Order"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Product Mart Prior Month Revenue"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Product Revenue Acceleration"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Product Revenue Change MoM"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Product Revenue Daily Volatility"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Product Revenue Decline Flag"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Product Revenue Rolling 30D"
+    ],
+    [
+      "mart_product_performance_daily",
+      "Product Revenue Rolling 30D Change"
+    ],
+    [
+      "revenue_decomposition_monthly",
+      "AOV Effect"
+    ],
+    [
+      "revenue_decomposition_monthly",
+      "Decomposition Reconciliation"
+    ],
+    [
+      "revenue_decomposition_monthly",
+      "Order Volume Effect"
+    ],
+    [
+      "revenue_decomposition_monthly",
+      "Revenue Change"
+    ],
+    [
+      "revenue_decomposition_monthly",
+      "Total Decomposition Revenue"
+    ],
+    [
+      "revenue_forecast_evaluation",
+      "Evaluation Period"
+    ],
+    [
+      "revenue_forecast_evaluation",
+      "Forecast Limitation"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Actual Revenue"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Forecast Horizon Months"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Forecast Interval Width"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Forecast Interval Width %"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Forecast Lower Bound"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Forecast Model"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Forecast Revenue"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Forecast Start Month"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Forecast Upper Bound"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Latest Forecast Interval Width"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Latest Forecast Interval Width %"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "Latest Forecast Revenue"
+    ]
+  ],
+  "referenced_columns": [
+    [
+      "dim_category",
+      "product_category_name_english"
+    ],
+    [
+      "dim_date",
+      "Month Year"
+    ],
+    [
+      "dim_date",
+      "date"
+    ],
+    [
+      "dim_date",
+      "year"
+    ],
+    [
+      "dim_product",
+      "product_id"
+    ],
+    [
+      "dim_review_date",
+      "month_name"
+    ],
+    [
+      "dim_review_date",
+      "year"
+    ],
+    [
+      "dq_results",
+      "affected_pct"
+    ],
+    [
+      "dq_results",
+      "affected_records"
+    ],
+    [
+      "dq_results",
+      "dataset"
+    ],
+    [
+      "dq_results",
+      "description"
+    ],
+    [
+      "dq_results",
+      "domain"
+    ],
+    [
+      "dq_results",
+      "name"
+    ],
+    [
+      "dq_results",
+      "rule_id"
+    ],
+    [
+      "dq_results",
+      "severity"
+    ],
+    [
+      "dq_results",
+      "status"
+    ],
+    [
+      "fact_review",
+      "review_score"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "customer_status"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "customer_unique_id"
+    ],
+    [
+      "mart_customer_performance_monthly",
+      "month"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "customer_zip_code_prefix"
+    ],
+    [
+      "mart_market_performance_monthly",
+      "month"
+    ],
+    [
+      "mart_product_performance_daily",
+      "date"
+    ],
+    [
+      "revenue_decomposition_monthly",
+      "month"
+    ],
+    [
+      "revenue_decomposition_monthly",
+      "revenue_change"
+    ],
+    [
+      "revenue_forecast_evaluation",
+      "bias"
+    ],
+    [
+      "revenue_forecast_evaluation",
+      "mae"
+    ],
+    [
+      "revenue_forecast_evaluation",
+      "model"
+    ],
+    [
+      "revenue_forecast_evaluation",
+      "rmse"
+    ],
+    [
+      "revenue_forecast_evaluation",
+      "selected"
+    ],
+    [
+      "revenue_forecast_evaluation",
+      "wape"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "actual_revenue"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "forecast_revenue"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "forecast_type"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "lower_bound"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "month"
+    ],
+    [
+      "revenue_forecast_monthly",
+      "upper_bound"
+    ]
+  ],
+  "diagram_entities": [
+    "Measures (2)",
+    "dim_category",
+    "dim_customer",
+    "dim_date",
+    "dim_product",
+    "dim_review_date",
+    "dim_seller",
+    "dq_results",
+    "fact_order",
+    "fact_order_item",
+    "fact_payment",
+    "fact_review",
+    "mart_customer_performance_monthly",
+    "mart_market_performance_monthly",
+    "mart_product_performance_daily",
+    "revenue_decomposition_monthly",
+    "revenue_forecast_evaluation",
+    "revenue_forecast_monthly"
+  ],
+  "bookmark_definition_count": 0,
+  "drillthrough_pages": [
+    "Product Health"
+  ],
+  "sync_groups": {
+    "year": [
+      {
+        "page": "Customer Voice",
+        "visual_id": "b0d727cfd3793ff701b5",
+        "fields": [
+          "dim_review_date.year"
+        ]
+      },
+      {
+        "page": "Review Diagnostics",
+        "visual_id": "d23ae8d4439cc536f5ad",
+        "fields": [
+          "dim_review_date.year"
+        ]
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page_id": "af51ba89c8a80296a20c",
+      "name": "Executive Overview",
+      "visuals": 9,
+      "cards": 6,
+      "slicers": 1,
+      "visual_types": {
+        "cardVisual": 6,
+        "listSlicer": 1,
+        "tableEx": 1,
+        "textbox": 1
+      },
+      "referenced_entities": [
+        "Measures (2)",
+        "dim_review_date"
+      ],
+      "referenced_measures": [
+        [
+          "Measures (2)",
+          "Average Review Score"
+        ],
+        [
+          "Measures (2)",
+          "Low-Rating Review Rate"
+        ],
+        [
+          "Measures (2)",
+          "Low-Rating Review Rate Change MoM"
+        ],
+        [
+          "Measures (2)",
+          "Review Count Change MoM"
+        ],
+        [
+          "Measures (2)",
+          "Review Count Growth MoM"
+        ],
+        [
+          "Measures (2)",
+          "Review Score Change MoM"
+        ],
+        [
+          "Measures (2)",
+          "Review Text Coverage"
+        ],
+        [
+          "Measures (2)",
+          "Review Text Coverage Change MoM"
+        ],
+        [
+          "Measures (2)",
+          "Total Customers"
+        ],
+        [
+          "Measures (2)",
+          "Total Freight"
+        ],
+        [
+          "Measures (2)",
+          "Total Item Lines"
+        ],
+        [
+          "Measures (2)",
+          "Total Orders"
+        ],
+        [
+          "Measures (2)",
+          "Total Revenue"
+        ],
+        [
+          "Measures (2)",
+          "Total Reviews"
+        ]
+      ],
+      "drillthrough": false
+    },
+    {
+      "page_id": "805307ff154114d1e7a7",
+      "name": "Customer Voice",
+      "visuals": 10,
+      "cards": 5,
+      "slicers": 1,
+      "visual_types": {
+        "cardVisual": 5,
+        "lineChart": 4,
+        "listSlicer": 1
+      },
+      "referenced_entities": [
+        "Measures (2)",
+        "dim_review_date"
+      ],
+      "referenced_measures": [
+        [
+          "Measures (2)",
+          "Average Review Score"
+        ],
+        [
+          "Measures (2)",
+          "Low-Rating Review Rate"
+        ],
+        [
+          "Measures (2)",
+          "Low-Rating Reviews"
+        ],
+        [
+          "Measures (2)",
+          "Review Text Coverage"
+        ],
+        [
+          "Measures (2)",
+          "Total Reviews"
+        ]
+      ],
+      "drillthrough": false
+    },
+    {
+      "page_id": "a291397d000e648e6f3c",
+      "name": "Review Diagnostics",
+      "visuals": 9,
+      "cards": 2,
+      "slicers": 1,
+      "visual_types": {
+        "cardVisual": 2,
+        "clusteredColumnChart": 5,
+        "columnChart": 1,
+        "listSlicer": 1
+      },
+      "referenced_entities": [
+        "Measures (2)",
+        "dim_review_date",
+        "fact_review"
+      ],
+      "referenced_measures": [
+        [
+          "Measures (2)",
+          "Low-Rating Review Rate Change MoM"
+        ],
+        [
+          "Measures (2)",
+          "Low-Rating Reviews"
+        ],
+        [
+          "Measures (2)",
+          "Review Count Change MoM"
+        ],
+        [
+          "Measures (2)",
+          "Review Count Growth MoM"
+        ],
+        [
+          "Measures (2)",
+          "Review Score Change MoM"
+        ],
+        [
+          "Measures (2)",
+          "Review Text Coverage Change MoM"
+        ],
+        [
+          "Measures (2)",
+          "Text-Bearing Reviews"
+        ],
+        [
+          "Measures (2)",
+          "Total Reviews"
+        ]
+      ],
+      "drillthrough": false
+    },
+    {
+      "page_id": "fe848e63e5f34f47bf4d",
+      "name": "Product Performance",
+      "visuals": 21,
+      "cards": 10,
+      "slicers": 2,
+      "visual_types": {
+        "actionButton": 1,
+        "cardVisual": 10,
+        "clusteredBarChart": 2,
+        "lineChart": 5,
+        "listSlicer": 2,
+        "tableEx": 1
+      },
+      "referenced_entities": [
+        "Measures (2)",
+        "dim_category",
+        "dim_date",
+        "dim_product",
+        "mart_product_performance_daily"
+      ],
+      "referenced_measures": [
+        [
+          "Measures (2)",
+          "Product Mart Average Order Value"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Freight"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Item Lines"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Orders"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Revenue"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Revenue Contribution %"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Revenue Rank"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Revenue per Item Line"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Mart Freight-to-Revenue Ratio"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Mart Item Lines per Order"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Mart Prior Month Revenue"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Revenue Acceleration"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Revenue Change MoM"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Revenue Daily Volatility"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Revenue Rolling 30D"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Revenue Rolling 30D Change"
+        ]
+      ],
+      "drillthrough": false
+    },
+    {
+      "page_id": "7280c0ad13a20553b61d",
+      "name": "Product Health",
+      "visuals": 8,
+      "cards": 3,
+      "slicers": 0,
+      "visual_types": {
+        "actionButton": 1,
+        "cardVisual": 3,
+        "hundredPercentStackedBarChart": 1,
+        "lineChart": 1,
+        "tableEx": 1,
+        "textbox": 1
+      },
+      "referenced_entities": [
+        "dim_category",
+        "dim_date",
+        "dim_product",
+        "mart_product_performance_daily"
+      ],
+      "referenced_measures": [
+        [
+          "mart_product_performance_daily",
+          "Current Product Revenue Change MoM"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Current Product Revenue Decline Streak"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Latest Product Revenue"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Revenue Decline Flag"
+        ]
+      ],
+      "drillthrough": true
+    },
+    {
+      "page_id": "c528e069ace52223995e",
+      "name": "Customer Performance",
+      "visuals": 20,
+      "cards": 9,
+      "slicers": 2,
+      "visual_types": {
+        "cardVisual": 9,
+        "clusteredColumnChart": 2,
+        "columnChart": 1,
+        "donutChart": 1,
+        "lineChart": 4,
+        "listSlicer": 2,
+        "tableEx": 1
+      },
+      "referenced_entities": [
+        "dim_date",
+        "mart_customer_performance_monthly"
+      ],
+      "referenced_measures": [
+        [
+          "mart_customer_performance_monthly",
+          "Customer Mart Average Order Value"
+        ],
+        [
+          "mart_customer_performance_monthly",
+          "Customer Mart Freight"
+        ],
+        [
+          "mart_customer_performance_monthly",
+          "Customer Mart Item Lines"
+        ],
+        [
+          "mart_customer_performance_monthly",
+          "Customer Mart Item Lines per Order"
+        ],
+        [
+          "mart_customer_performance_monthly",
+          "Customer Mart Orders"
+        ],
+        [
+          "mart_customer_performance_monthly",
+          "Customer Mart Revenue"
+        ],
+        [
+          "mart_customer_performance_monthly",
+          "Customer Mart Revenue Contribution %"
+        ],
+        [
+          "mart_customer_performance_monthly",
+          "Customer Mart Revenue per Order"
+        ]
+      ],
+      "drillthrough": false
+    },
+    {
+      "page_id": "2d5f52ca310cf33c69d1",
+      "name": "Market Intelligence",
+      "visuals": 17,
+      "cards": 9,
+      "slicers": 1,
+      "visual_types": {
+        "cardVisual": 9,
+        "clusteredBarChart": 2,
+        "clusteredColumnChart": 1,
+        "lineChart": 3,
+        "listSlicer": 1,
+        "tableEx": 1
+      },
+      "referenced_entities": [
+        "dim_date",
+        "mart_market_performance_monthly"
+      ],
+      "referenced_measures": [
+        [
+          "mart_market_performance_monthly",
+          "Market Item Lines per Order"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Mart Average Order Value"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Mart Customers"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Mart Item Lines"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Mart Orders"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Mart Revenue"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Orders per Customer"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Revenue Concentration %"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Revenue Growth MoM %"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Revenue Share %"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Revenue per Customer"
+        ]
+      ],
+      "drillthrough": false
+    },
+    {
+      "page_id": "3c925d2ada6b84af0f4a",
+      "name": "Revenue & Business Drivers",
+      "visuals": 10,
+      "cards": 5,
+      "slicers": 0,
+      "visual_types": {
+        "cardVisual": 5,
+        "clusteredColumnChart": 1,
+        "lineChart": 2,
+        "tableEx": 2
+      },
+      "referenced_entities": [
+        "revenue_decomposition_monthly"
+      ],
+      "referenced_measures": [
+        [
+          "revenue_decomposition_monthly",
+          "AOV Effect"
+        ],
+        [
+          "revenue_decomposition_monthly",
+          "Decomposition Reconciliation"
+        ],
+        [
+          "revenue_decomposition_monthly",
+          "Order Volume Effect"
+        ],
+        [
+          "revenue_decomposition_monthly",
+          "Revenue Change"
+        ],
+        [
+          "revenue_decomposition_monthly",
+          "Total Decomposition Revenue"
+        ]
+      ],
+      "drillthrough": false
+    },
+    {
+      "page_id": "b82215a0580c067674b2",
+      "name": "Executive / Product Pulse",
+      "visuals": 26,
+      "cards": 20,
+      "slicers": 0,
+      "visual_types": {
+        "cardVisual": 20,
+        "clusteredColumnChart": 1,
+        "lineChart": 4,
+        "textbox": 1
+      },
+      "referenced_entities": [
+        "Measures (2)",
+        "dim_date",
+        "dim_review_date",
+        "mart_market_performance_monthly",
+        "mart_product_performance_daily",
+        "revenue_decomposition_monthly"
+      ],
+      "referenced_measures": [
+        [
+          "Measures (2)",
+          "Average Order Value"
+        ],
+        [
+          "Measures (2)",
+          "Low-Rating Review Rate"
+        ],
+        [
+          "Measures (2)",
+          "Low-Rating Reviews"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Average Order Value"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Freight"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Item Lines"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Orders"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Revenue"
+        ],
+        [
+          "Measures (2)",
+          "Product Mart Revenue per Item Line"
+        ],
+        [
+          "Measures (2)",
+          "Revenue per Customer"
+        ],
+        [
+          "Measures (2)",
+          "Review Text Coverage"
+        ],
+        [
+          "Measures (2)",
+          "Total Customers"
+        ],
+        [
+          "Measures (2)",
+          "Total Freight"
+        ],
+        [
+          "Measures (2)",
+          "Total Item Lines"
+        ],
+        [
+          "Measures (2)",
+          "Total Orders"
+        ],
+        [
+          "Measures (2)",
+          "Total Revenue"
+        ],
+        [
+          "mart_market_performance_monthly",
+          "Market Mart Revenue"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Current Product Revenue Decline Streak"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Mart Freight-to-Revenue Ratio"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Mart Item Lines per Order"
+        ],
+        [
+          "mart_product_performance_daily",
+          "Product Revenue Decline Flag"
+        ],
+        [
+          "revenue_decomposition_monthly",
+          "AOV Effect"
+        ],
+        [
+          "revenue_decomposition_monthly",
+          "Order Volume Effect"
+        ]
+      ],
+      "drillthrough": false
+    },
+    {
+      "page_id": "062716eebfafffecb75e",
+      "name": "Revenue Forecast",
+      "visuals": 16,
+      "cards": 10,
+      "slicers": 1,
+      "visual_types": {
+        "cardVisual": 10,
+        "lineChart": 1,
+        "lineStackedColumnComboChart": 1,
+        "listSlicer": 1,
+        "tableEx": 3
+      },
+      "referenced_entities": [
+        "dim_date",
+        "revenue_forecast_evaluation",
+        "revenue_forecast_monthly"
+      ],
+      "referenced_measures": [
+        [
+          "revenue_forecast_evaluation",
+          "Evaluation Period"
+        ],
+        [
+          "revenue_forecast_evaluation",
+          "Forecast Limitation"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Actual Revenue"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Forecast Horizon Months"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Forecast Interval Width"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Forecast Interval Width %"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Forecast Lower Bound"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Forecast Model"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Forecast Revenue"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Forecast Start Month"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Forecast Upper Bound"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Latest Forecast Interval Width"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Latest Forecast Interval Width %"
+        ],
+        [
+          "revenue_forecast_monthly",
+          "Latest Forecast Revenue"
+        ]
+      ],
+      "drillthrough": false
+    },
+    {
+      "page_id": "d6a2bf07af27be210ba2",
+      "name": "Data Trust & Governance",
+      "visuals": 15,
+      "cards": 8,
+      "slicers": 0,
+      "visual_types": {
+        "cardVisual": 8,
+        "clusteredColumnChart": 2,
+        "donutChart": 2,
+        "tableEx": 2,
+        "textbox": 1
+      },
+      "referenced_entities": [
+        "dq_results"
+      ],
+      "referenced_measures": [
+        [
+          "dq_results",
+          "DQ Affected Records"
+        ],
+        [
+          "dq_results",
+          "DQ Critical Failures"
+        ],
+        [
+          "dq_results",
+          "DQ Overall Status"
+        ],
+        [
+          "dq_results",
+          "DQ Pass Rate"
+        ],
+        [
+          "dq_results",
+          "DQ Passed"
+        ],
+        [
+          "dq_results",
+          "DQ Rules"
+        ],
+        [
+          "dq_results",
+          "DQ Warning Rate"
+        ],
+        [
+          "dq_results",
+          "DQ Warnings"
+        ]
+      ],
+      "drillthrough": false
+    }
+  ],
+  "findings": [
+    {
+      "code": "IDENTIFIER_AGGREGATION_REF",
+      "severity": "high",
+      "page": "Executive Overview",
+      "detail": "Identifier/date field dim_review_date.year has query reference Sum(dim_review_date.year); inspect summarization in Desktop.",
+      "visual_ids": [
+        "c0be7855d58c42e36a51"
+      ]
+    },
+    {
+      "code": "VISUAL_DENSITY",
+      "severity": "medium",
+      "page": "Product Performance",
+      "detail": "21 visual containers exceed the configurable 15-visual review threshold; benchmark before consolidation.",
+      "visual_ids": []
+    },
+    {
+      "code": "MEASURE_DRILLTHROUGH",
+      "severity": "high",
+      "page": "Product Health",
+      "detail": "Drillthrough binds measure mart_product_performance_daily.Current Product Revenue Change MoM; validate source context and prefer a stable entity key when appropriate.",
+      "visual_ids": []
+    },
+    {
+      "code": "CANVAS_OVERFLOW",
+      "severity": "medium",
+      "page": "Customer Performance",
+      "detail": "tableEx exceeds the 1920 × 1080 canvas (2 px tolerance).",
+      "visual_ids": [
+        "d72f34f14df2a77865c1"
+      ]
+    },
+    {
+      "code": "VISUAL_DENSITY",
+      "severity": "medium",
+      "page": "Customer Performance",
+      "detail": "20 visual containers exceed the configurable 15-visual review threshold; benchmark before consolidation.",
+      "visual_ids": []
+    },
+    {
+      "code": "IDENTIFIER_AGGREGATION_REF",
+      "severity": "high",
+      "page": "Market Intelligence",
+      "detail": "Identifier/date field mart_market_performance_monthly.customer_zip_code_prefix has query reference Sum(mart_market_performance_monthly.customer_zip_code_prefix); inspect summarization in Desktop.",
+      "visual_ids": [
+        "0a489e3eee5402674d62"
+      ]
+    },
+    {
+      "code": "VISUAL_DENSITY",
+      "severity": "medium",
+      "page": "Market Intelligence",
+      "detail": "17 visual containers exceed the configurable 15-visual review threshold; benchmark before consolidation.",
+      "visual_ids": []
+    },
+    {
+      "code": "DUPLICATE_CARD_BINDING",
+      "severity": "medium",
+      "page": "Revenue & Business Drivers",
+      "detail": "2 cards use the same measure binding (revenue_decomposition_monthly.Revenue Change); compare filters and remove redundant cards if equivalent.",
+      "visual_ids": [
+        "8dbd9e957bff9d353af5",
+        "926f659fea1fbffff43c"
+      ]
+    },
+    {
+      "code": "VISUAL_DENSITY",
+      "severity": "medium",
+      "page": "Executive / Product Pulse",
+      "detail": "26 visual containers exceed the configurable 15-visual review threshold; benchmark before consolidation.",
+      "visual_ids": []
+    },
+    {
+      "code": "NONADDITIVE_AGGREGATION_REF",
+      "severity": "medium",
+      "page": "Revenue Forecast",
+      "detail": "Sum(revenue_forecast_evaluation.wape) may aggregate a non-additive rate or evaluation metric; verify grain and denominator.",
+      "visual_ids": [
+        "5389a0c8d66e8304ce8d"
+      ]
+    },
+    {
+      "code": "NONADDITIVE_AGGREGATION_REF",
+      "severity": "medium",
+      "page": "Revenue Forecast",
+      "detail": "Sum(revenue_forecast_evaluation.mae) may aggregate a non-additive rate or evaluation metric; verify grain and denominator.",
+      "visual_ids": [
+        "5389a0c8d66e8304ce8d"
+      ]
+    },
+    {
+      "code": "NONADDITIVE_AGGREGATION_REF",
+      "severity": "medium",
+      "page": "Revenue Forecast",
+      "detail": "Sum(revenue_forecast_evaluation.rmse) may aggregate a non-additive rate or evaluation metric; verify grain and denominator.",
+      "visual_ids": [
+        "5389a0c8d66e8304ce8d"
+      ]
+    },
+    {
+      "code": "NONADDITIVE_AGGREGATION_REF",
+      "severity": "medium",
+      "page": "Revenue Forecast",
+      "detail": "Sum(revenue_forecast_evaluation.bias) may aggregate a non-additive rate or evaluation metric; verify grain and denominator.",
+      "visual_ids": [
+        "5389a0c8d66e8304ce8d"
+      ]
+    },
+    {
+      "code": "DUPLICATE_CARD_BINDING",
+      "severity": "medium",
+      "page": "Revenue Forecast",
+      "detail": "2 cards use the same measure binding (revenue_forecast_monthly.Forecast Horizon Months); compare filters and remove redundant cards if equivalent.",
+      "visual_ids": [
+        "42b66c662125166a5b7d",
+        "de6b150c71d7ccbce27b"
+      ]
+    },
+    {
+      "code": "DUPLICATE_CARD_BINDING",
+      "severity": "medium",
+      "page": "Revenue Forecast",
+      "detail": "2 cards use the same measure binding (revenue_forecast_monthly.Latest Forecast Revenue); compare filters and remove redundant cards if equivalent.",
+      "visual_ids": [
+        "7364d60d90aeb0b7366d",
+        "b57cc2cb337841b4f954"
+      ]
+    },
+    {
+      "code": "VISUAL_DENSITY",
+      "severity": "medium",
+      "page": "Revenue Forecast",
+      "detail": "16 visual containers exceed the configurable 15-visual review threshold; benchmark before consolidation.",
+      "visual_ids": []
+    },
+    {
+      "code": "NONADDITIVE_AGGREGATION_REF",
+      "severity": "medium",
+      "page": "Data Trust & Governance",
+      "detail": "Sum(dq_results.affected_pct) may aggregate a non-additive rate or evaluation metric; verify grain and denominator.",
+      "visual_ids": [
+        "0079fac6dfad78b67186"
+      ]
+    },
+    {
+      "code": "NONADDITIVE_AGGREGATION_REF",
+      "severity": "medium",
+      "page": "Data Trust & Governance",
+      "detail": "Sum(dq_results.affected_pct) may aggregate a non-additive rate or evaluation metric; verify grain and denominator.",
+      "visual_ids": [
+        "da00df51821dae9853d0"
+      ]
+    }
+  ],
+  "limitations": [
+    "Static metadata only: no DAX evaluation, relationship/cardinality validation, or security validation.",
+    "Query reference strings can retain aggregate-looking names; confirm effective summarization in Power BI Desktop.",
+    "Density, bounding-box overlap, and duplicate bindings are review heuristics, not runtime performance results.",
+    "Diagram entities and visual references are not a complete semantic model inventory.",
+    "Bookmark counts reflect accessible enhanced-PBIR definition files, not user-created personal bookmarks."
+  ]
+}

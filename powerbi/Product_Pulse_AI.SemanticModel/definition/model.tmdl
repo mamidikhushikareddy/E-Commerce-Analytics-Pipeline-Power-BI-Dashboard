@@ -1,0 +1,39 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ProjectRoot","dim_date","dim_customer","dim_product","dim_seller","dim_category","fact_order","fact_order_item","fact_payment","fact_review","dim_review_date","Measures (2)","mart_product_performance_daily","mart_customer_performance_monthly","mart_market_performance_monthly","revenue_decomposition_monthly","revenue_forecast_monthly","revenue_forecast_evaluation","dq_results"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_customer
+ref table dim_product
+ref table dim_seller
+ref table dim_category
+ref table fact_order
+ref table fact_order_item
+ref table fact_payment
+ref table fact_review
+ref table dim_review_date
+ref table 'Measures (2)'
+ref table mart_product_performance_daily
+ref table mart_customer_performance_monthly
+ref table mart_market_performance_monthly
+ref table revenue_decomposition_monthly
+ref table revenue_forecast_monthly
+ref table revenue_forecast_evaluation
+ref table dq_results
+ref table 'Sales Metric'
+
+ref role Regional_SP_Demo
+
+ref cultureInfo en-GB
+

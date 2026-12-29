@@ -1,0 +1,189 @@
+table dq_results
+	lineageTag: b98b2fda-48b0-4e1f-a0c9-0e8dc5b61a03
+
+	measure 'DQ Rules' =
+			
+			COUNTROWS ( dq_results )
+		formatString: 0
+		lineageTag: 1455091a-ca70-4bd4-9935-4269ad136a89
+
+	measure 'Measure 3'
+		isHidden
+		lineageTag: 34f0d254-43ab-4c86-a163-611f92713f5c
+
+		changedProperty = IsHidden
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'DQ Passed' =
+			
+			CALCULATE (
+			    COUNTROWS ( dq_results ),
+			    KEEPFILTERS ( dq_results[status] = "PASS" )
+			)
+		formatString: 0
+		lineageTag: a1353b6b-c5bc-4bb6-8bbd-061b453bac60
+
+	measure 'DQ Warnings' =
+			
+			CALCULATE (
+			    COUNTROWS ( dq_results ),
+			    KEEPFILTERS ( dq_results[status] = "FAIL" ),
+			    KEEPFILTERS ( dq_results[severity] = "warning" )
+			)
+		formatString: 0
+		lineageTag: 339a2783-bd42-450f-9627-53922fe13217
+
+	measure 'DQ Critical Failures' =
+			
+			COALESCE (
+			    CALCULATE (
+			        COUNTROWS ( dq_results ),
+			        KEEPFILTERS ( dq_results[status] = "FAIL" ),
+			        KEEPFILTERS ( dq_results[severity] = "critical" )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: a5440a9a-0a70-4d67-8d70-9e42f4d1756e
+
+	measure 'DQ Pass Rate' =
+			
+			DIVIDE (
+			    [DQ Passed],
+			    [DQ Rules],
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5a4bd0b9-0e39-440f-a327-d63bf4ae3ade
+
+	measure 'DQ Affected Records' =
+			
+			SUM ( dq_results[affected_records] )
+		formatString: 0
+		lineageTag: 6e2c05aa-8cb0-4e56-9a6e-b2ea3a016a06
+
+	measure 'DQ Overall Status' =
+			SWITCH ( TRUE (),
+			    COALESCE ( [DQ Rules], 0 ) = 0, "NO DATA",
+			    [DQ Critical Failures] > 0, "CRITICAL FAILURE",
+			    [DQ Rules] > COALESCE ( [DQ Passed], 0 ) + COALESCE ( [DQ Warnings], 0 ), "FAIL / REVIEW",
+			    [DQ Warnings] > 0, "PASS WITH WARNINGS",
+			    "PASS"
+			)
+		lineageTag: 74d8243d-7f27-4cdf-9482-9c6e8a247019
+
+	measure 'DQ Warning Rate' =
+			
+			DIVIDE (
+			    [DQ Warnings],
+			    [DQ Rules],
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: cbbb5c41-3b40-4e39-b5ee-2eb3afcae2f1
+
+	column rule_id
+		dataType: string
+		lineageTag: d7ea9e62-9d3c-42b2-bc2a-238bf3d4225b
+		summarizeBy: none
+		sourceColumn: rule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 09c53e1f-09bd-4981-8189-ed09884ce879
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_records
+		dataType: int64
+		formatString: 0
+		lineageTag: a90b4ff1-b1e5-4830-bd13-2786edc30824
+		summarizeBy: sum
+		sourceColumn: total_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column affected_records
+		dataType: int64
+		formatString: 0
+		lineageTag: 16db5990-347e-4c73-9bf4-06be56c80488
+		summarizeBy: sum
+		sourceColumn: affected_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column affected_pct
+		dataType: double
+		lineageTag: bc9933bd-6fec-4577-8972-ff4e4968281f
+		summarizeBy: none
+		sourceColumn: affected_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column evaluator
+		dataType: string
+		lineageTag: 67e406e2-3c1a-4c08-82b3-c30c1cf657d2
+		summarizeBy: none
+		sourceColumn: evaluator
+
+		annotation SummarizationSetBy = Automatic
+
+	column dataset
+		dataType: string
+		lineageTag: 5fa62e9f-0201-48d5-92dc-02e702cef8dc
+		summarizeBy: none
+		sourceColumn: dataset
+
+		annotation SummarizationSetBy = Automatic
+
+	column domain
+		dataType: string
+		lineageTag: 0698a3b8-d7db-49d4-8450-f8cf49c6c99c
+		summarizeBy: none
+		sourceColumn: domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 5c25693b-534b-4015-921e-4cd5a221a8c3
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: f6a89d23-36cf-49b6-99f8-4956cf33fb38
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 800f5de3-a171-4072-b177-ad48c5273e84
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\outputs\data_quality\dq_results.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"rule_id", type text}, {"status", type text}, {"total_records", Int64.Type}, {"affected_records", Int64.Type}, {"affected_pct", type number}, {"evaluator", type text}, {"dataset", type text}, {"domain", type text}, {"name", type text}, {"severity", type text}, {"description", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

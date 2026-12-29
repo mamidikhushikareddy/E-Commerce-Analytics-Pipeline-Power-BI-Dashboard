@@ -1,0 +1,110 @@
+table dim_date
+	lineageTag: 2edfe8be-074a-4761-81c3-97fdd6051781
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		lineageTag: 7a56bbe2-0a0d-444e-bb35-4010d4cb2c08
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: cd909d59-5c39-4af5-bab8-868a95728dae
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 48cc4fdb-5f49-45eb-aeef-0536451c6e7d
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 43b5b52a-12d0-4d1e-a2db-b8d3ea80afff
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: b4022b2c-5027-42e3-9608-75ca1b45c8ba
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: a1dde2bf-210e-48b3-99bb-bd23bcf2c731
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: a7cd86bd-b37d-4aef-bbe3-c388fc4c0f3f
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 6d527e5b-1c85-4b2c-af81-c20fe403665a
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 29610b82-8249-4f5c-9ead-05a91cc3c4f4
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year' =
+			
+			DATE (
+			    YEAR ( dim_date[date] ),
+			    MONTH ( dim_date[date] ),
+			    1
+			)
+		formatString: General Date
+		lineageTag: 6af467b6-923b-48a1-9ca5-a5cd96a55957
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\warehouse\dim_date.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

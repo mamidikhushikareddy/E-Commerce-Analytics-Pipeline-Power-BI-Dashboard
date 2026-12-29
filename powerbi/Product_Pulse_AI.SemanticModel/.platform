@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Product_Pulse_AI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ed35cfca-dd0d-4814-a205-d2c03f2d145e"
+  }
+}

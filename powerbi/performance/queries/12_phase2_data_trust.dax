@@ -1,0 +1,9 @@
+EVALUATE
+ROW (
+    "Status", [DQ Overall Status],
+    "Rules", [DQ Rules],
+    "Passed", [DQ Passed],
+    "Warning failures", [DQ Warnings],
+    "Critical failures", [DQ Critical Failures],
+    "Affected rule-record hits", [DQ Affected Records]
+)

@@ -1,0 +1,15 @@
+// Group by ZIP prefix (identifier); never sum it.
+EVALUATE
+TOPN (
+    30,
+    SUMMARIZECOLUMNS (
+        'mart_market_performance_monthly'[customer_zip_code_prefix],
+        "Revenue", 'mart_market_performance_monthly'[Market Mart Revenue],
+        "Share", 'mart_market_performance_monthly'[Market Revenue Share %],
+        "Orders", 'mart_market_performance_monthly'[Market Mart Orders],
+        "AOV", 'mart_market_performance_monthly'[Market Mart Average Order Value]
+    ),
+    [Revenue], DESC,
+    'mart_market_performance_monthly'[customer_zip_code_prefix], ASC
+)
+ORDER BY [Revenue] DESC, 'mart_market_performance_monthly'[customer_zip_code_prefix] ASC

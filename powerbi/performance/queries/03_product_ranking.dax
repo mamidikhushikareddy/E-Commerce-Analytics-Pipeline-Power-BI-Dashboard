@@ -1,0 +1,14 @@
+// Deterministic Top 30 with a product ID tie-break.
+EVALUATE
+TOPN (
+    30,
+    SUMMARIZECOLUMNS (
+        'dim_product'[product_id],
+        "Revenue", 'Measures (2)'[Product Mart Revenue],
+        "Contribution", 'Measures (2)'[Product Mart Revenue Contribution %],
+        "Revenue Rank", 'Measures (2)'[Product Mart Revenue Rank]
+    ),
+    [Revenue], DESC,
+    'dim_product'[product_id], ASC
+)
+ORDER BY [Revenue] DESC, 'dim_product'[product_id] ASC

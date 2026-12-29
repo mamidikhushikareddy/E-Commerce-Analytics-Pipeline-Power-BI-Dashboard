@@ -1,0 +1,209 @@
+table revenue_forecast_evaluation
+	lineageTag: ec519b94-aee3-403c-b611-373c9ee71dc2
+
+	measure 'Selected Model WAPE' =
+			
+			CALCULATE (
+			    MAX ( 'revenue_forecast_evaluation'[wape] ),
+			    'revenue_forecast_evaluation'[selected] = TRUE ()
+			)
+		formatString: 0.00
+		lineageTag: ba149e40-aec4-486b-b581-0e999b6349a1
+
+	measure 'Selected Model MAE' =
+			
+			CALCULATE (
+			    MAX ( 'revenue_forecast_evaluation'[mae] ),
+			    'revenue_forecast_evaluation'[selected] = TRUE ()
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: e5699d20-49a7-4522-9161-de8a44e1232a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Selected Model RMSE' =
+			
+			CALCULATE (
+			    MAX ( 'revenue_forecast_evaluation'[rmse] ),
+			    'revenue_forecast_evaluation'[selected] = TRUE ()
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 67bb358f-6e34-4f37-9fdc-d61406abd315
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Selected Model Bias' =
+			
+			CALCULATE (
+			    MAX ( 'revenue_forecast_evaluation'[bias] ),
+			    'revenue_forecast_evaluation'[selected] = TRUE ()
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5f2e6cb2-16bb-4cf5-9219-b57e0bbffa5d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Baseline WAPE' =
+			
+			CALCULATE (
+			    MAX ( 'revenue_forecast_evaluation'[wape] ),
+			    'revenue_forecast_evaluation'[model] = "seasonal_naive"
+			)
+		formatString: 0.00
+		lineageTag: 2106a2c2-3d16-44ae-b187-fb4350873938
+
+	measure 'WAPE Improvement' =
+			
+			[Baseline WAPE] - [Selected Model WAPE]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8c09740b-afb8-4bbd-bfda-1dec03e7c380
+
+	measure 'Evaluation Holdout Months' =
+			
+			CALCULATE (
+			    MAX ( 'revenue_forecast_evaluation'[holdout_size] ),
+			    'revenue_forecast_evaluation'[selected] = TRUE ()
+			)
+		formatString: 0
+		lineageTag: fab91f0f-635a-40be-b2a0-0f4f4d45d7a1
+
+	measure 'Training Observations' =
+			
+			CALCULATE (
+			    MAX ( 'revenue_forecast_evaluation'[training_observation_count] ),
+			    'revenue_forecast_evaluation'[selected] = TRUE ()
+			)
+		formatString: 0
+		lineageTag: 313e8dea-2fe9-4914-9fbb-c859880cdb8d
+
+	measure 'Evaluation Period' =
+			
+			VAR StartMonth =
+			    CALCULATE (
+			        MIN ( 'revenue_forecast_evaluation'[evaluation_start_month] ),
+			        'revenue_forecast_evaluation'[selected] = TRUE ()
+			    )
+			VAR EndMonth =
+			    CALCULATE (
+			        MAX ( 'revenue_forecast_evaluation'[evaluation_end_month] ),
+			        'revenue_forecast_evaluation'[selected] = TRUE ()
+			    )
+			RETURN
+			    FORMAT ( StartMonth, "MMM YYYY" )
+			        & " – "
+			        & FORMAT ( EndMonth, "MMM YYYY" )
+		lineageTag: 17551873-53a3-4474-ab86-a5defc13cab8
+
+	measure 'Forecast Limitation' =
+			
+			"Forecast uses 21 training months and a 3-month holdout. " &
+			"Sep 2018 is excluded because it is a partial month. " &
+			"Use forecast intervals and evaluation metrics when interpreting results."
+		lineageTag: 094b43ea-aab4-4a83-ac45-d7b9c9b49135
+
+	column model
+		dataType: string
+		lineageTag: bb8ac126-bf9c-4f0e-b6c7-b03d0a7bc3bc
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column mae
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: ffc99993-4671-4457-ac21-3be25b9512a8
+		summarizeBy: none
+		sourceColumn: mae
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column rmse
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: d0c161ff-b213-4d4a-a2db-9107bdaafbda
+		summarizeBy: none
+		sourceColumn: rmse
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column wape
+		dataType: double
+		lineageTag: 5552cd03-cf3c-4f18-b755-6328ab5e6d6d
+		summarizeBy: none
+		sourceColumn: wape
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bias
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 0e520fe7-03e0-4ed7-8f82-633c5d231cf4
+		summarizeBy: none
+		sourceColumn: bias
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column selected
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 05b55c84-c0fb-4d5c-8f88-585df62b873f
+		summarizeBy: none
+		sourceColumn: selected
+
+		annotation SummarizationSetBy = Automatic
+
+	column holdout_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 032f7ba5-0699-401e-8fa8-8e8dbdf27361
+		summarizeBy: sum
+		sourceColumn: holdout_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column training_observation_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f650709d-dcbf-4528-98d4-cc1196717c85
+		summarizeBy: sum
+		sourceColumn: training_observation_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column evaluation_start_month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 56abd815-06b6-4ec5-bcb4-efc43a9bce74
+		summarizeBy: none
+		sourceColumn: evaluation_start_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column evaluation_end_month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4a37da43-ec18-4065-9748-acf6d86584df
+		summarizeBy: none
+		sourceColumn: evaluation_end_month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition revenue_forecast_evaluation = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\analytics\revenue_forecast_evaluation.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

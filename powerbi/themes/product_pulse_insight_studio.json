@@ -1,0 +1,52 @@
+{
+  "name": "Product Pulse AI - Insight Studio",
+  "dataColors": [
+    "#087E8B",
+    "#6155C9",
+    "#F59E0B",
+    "#2574D8",
+    "#E05273",
+    "#16A085",
+    "#A855F7",
+    "#EA7A32",
+    "#334155",
+    "#63A9C8",
+    "#C2416C",
+    "#65A30D"
+  ],
+  "background": "#EFF4F9",
+  "foreground": "#142B46",
+  "tableAccent": "#087E8B",
+  "good": "#15803D",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI",
+            "fontSize": 14,
+            "fontColor": {
+              "solid": {
+                "color": "#142B46"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

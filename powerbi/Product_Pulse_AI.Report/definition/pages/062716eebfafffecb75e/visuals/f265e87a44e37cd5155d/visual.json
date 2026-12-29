@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f265e87a44e37cd5155d",
+  "position": {
+    "x": 950.4,
+    "y": 673,
+    "z": 8000,
+    "height": 377,
+    "width": 939.6,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_monthly"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "revenue_forecast_monthly.month",
+              "nativeQueryRef": "month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_monthly"
+                    }
+                  },
+                  "Property": "Actual Revenue"
+                }
+              },
+              "queryRef": "revenue_forecast_monthly.Actual Revenue",
+              "nativeQueryRef": "Actual Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_monthly"
+                    }
+                  },
+                  "Property": "Forecast Revenue"
+                }
+              },
+              "queryRef": "revenue_forecast_monthly.Forecast Revenue",
+              "nativeQueryRef": "Forecast Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_monthly"
+                    }
+                  },
+                  "Property": "Forecast Lower Bound"
+                }
+              },
+              "queryRef": "revenue_forecast_monthly.Forecast Lower Bound",
+              "nativeQueryRef": "Forecast Lower Bound"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_monthly"
+                    }
+                  },
+                  "Property": "Forecast Upper Bound"
+                }
+              },
+              "queryRef": "revenue_forecast_monthly.Forecast Upper Bound",
+              "nativeQueryRef": "Forecast Upper Bound"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_monthly"
+                    }
+                  },
+                  "Property": "Forecast Interval Width"
+                }
+              },
+              "queryRef": "revenue_forecast_monthly.Forecast Interval Width",
+              "nativeQueryRef": "Forecast Interval Width"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_monthly"
+                    }
+                  },
+                  "Property": "Forecast Interval Width %"
+                }
+              },
+              "queryRef": "revenue_forecast_monthly.Forecast Interval Width %",
+              "nativeQueryRef": "Forecast Interval Width %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "revenue_forecast_monthly"
+                  }
+                },
+                "Property": "month"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monthly forecast detail'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142B46'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -189,3 +189,23 @@ The historical baseline and existing Power BI report were verified as preserved 
 - Preserve historical baselines and existing report files.
 - Treat validation failures as findings to investigate, not errors to suppress.
 - Do not claim a complete end-to-end refresh until every intended stage and the Power BI refresh have been verified.
+
+## 10. Phase 1 BI report audit (new)
+
+Run this audit from the repository root without Power BI Desktop or third-party
+Python packages. It reads enhanced PBIR report metadata without modifying the
+report file.
+
+```powershell
+python -m unittest discover -s tests/bi -v
+python -m scripts.audit_powerbi_report --report powerbi/Product_Pulse_AI.pbix
+```
+
+Outputs: outputs/bi_audit/report_audit.json and report_audit.md.
+The original static baseline is retained under powerbi/performance/baseline/.
+The initial audit identified 18 review candidates in the uploaded report.
+Do not claim runtime improvements or security readiness based solely on static
+findings. Capture DAX Studio and Performance Analyzer evidence with the
+original report open as documented in powerbi/performance/README.md.
+
+See docs/BI_PHASE1.md for changes and Desktop verification steps.

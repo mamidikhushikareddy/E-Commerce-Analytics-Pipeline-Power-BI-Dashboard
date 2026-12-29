@@ -1,0 +1,152 @@
+table fact_order
+	lineageTag: 41e78a06-de0f-43fd-9fcf-e19d824b9fc4
+
+	column order_id
+		dataType: string
+		lineageTag: 1067ee56-5e98-434b-b96c-25d91604732a
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 1a437d9f-08e4-4b42-8b79-976d96662478
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: af1c9773-b67e-4f43-bf82-e5de846a7e80
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ad2976fe-33b6-4caa-9bff-d84c7db76cdf
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9ecf230b-1908-40d3-9357-2fb19e0f1f09
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 03c33131-818d-4868-938d-7dec0a0d42d8
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d9ed5b2e-04de-4593-abf7-78ec5effe972
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c8868567-ce91-4b5f-8e66-cf4b81705310
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 890cdc45-77ac-4a74-a195-3a1e2cb13050
+		summarizeBy: none
+		sourceColumn: order_purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_approved_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ee92b95f-a9a8-40c6-9410-82a31c41f1ef
+		summarizeBy: none
+		sourceColumn: order_approved_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_delivered_carrier_date_only
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3ae6e06b-080b-4ee7-b662-fa746ef87846
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date_only
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_delivered_customer_date_only
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 49f9c1ef-23e8-4582-9350-d184bffabe08
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date_only
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_estimated_delivery_date_only
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7468dc26-904a-4079-8e93-b8460ca08ee9
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date_only
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fact_order = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\warehouse\fact_order.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]),
+				    #"Added Custom" = Table.AddColumn(
+				    Source,
+				    "order_purchase_date",
+				    each Date.From([order_purchase_timestamp]),
+				    type date
+				),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "order_approved_date", each Date.From([order_approved_at])),
+				    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "order_delivered_carrier_date_only", each Date.From([order_delivered_carrier_date])),
+				    #"Added Custom3" = Table.AddColumn(#"Added Custom2", "order_delivered_customer_date_only", each Date.From([order_delivered_customer_date])),
+				    #"Added Custom4" = Table.AddColumn(#"Added Custom3", "order_estimated_delivery_date_only", each Date.From([order_estimated_delivery_date])),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom4",{{"order_approved_date", type date}, {"order_delivered_carrier_date_only", type date}, {"order_delivered_customer_date_only", type date}, {"order_estimated_delivery_date_only", type date}, {"order_purchase_timestamp", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

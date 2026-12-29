@@ -1,0 +1,11 @@
+// Review-date scope deliberately differs from purchase-date scope.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_review_date'[year],
+    'dim_review_date'[month_name],
+    "Reviews", 'Measures (2)'[Total Reviews],
+    "Average Score", 'Measures (2)'[Average Review Score],
+    "Low Rating Rate", 'Measures (2)'[Low-Rating Review Rate],
+    "Text Coverage", 'Measures (2)'[Review Text Coverage]
+)
+ORDER BY 'dim_review_date'[year], 'dim_review_date'[month_name]

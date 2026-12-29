@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "5f87bd15d4514c82f24d",
+  "position": {
+    "x": 308,
+    "y": 673,
+    "z": 8000,
+    "height": 377,
+    "width": 1582,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_decomposition_monthly"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "revenue_decomposition_monthly.month",
+              "nativeQueryRef": "month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_decomposition_monthly"
+                    }
+                  },
+                  "Property": "Revenue Change"
+                }
+              },
+              "queryRef": "revenue_decomposition_monthly.Revenue Change",
+              "nativeQueryRef": "Revenue Change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_decomposition_monthly"
+                    }
+                  },
+                  "Property": "Order Volume Effect"
+                }
+              },
+              "queryRef": "revenue_decomposition_monthly.Order Volume Effect",
+              "nativeQueryRef": "Order Volume Effect"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_decomposition_monthly"
+                    }
+                  },
+                  "Property": "AOV Effect"
+                }
+              },
+              "queryRef": "revenue_decomposition_monthly.AOV Effect",
+              "nativeQueryRef": "AOV Effect"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_decomposition_monthly"
+                    }
+                  },
+                  "Property": "Decomposition Reconciliation"
+                }
+              },
+              "queryRef": "revenue_decomposition_monthly.Decomposition Reconciliation",
+              "nativeQueryRef": "Decomposition Reconciliation"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "revenue_decomposition_monthly"
+                  }
+                },
+                "Property": "Decomposition Reconciliation"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monthly bridge reconciliation'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142B46'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,217 @@
+table revenue_forecast_monthly
+	lineageTag: 96ec3025-805e-43f7-a4c3-69ceb09efc7e
+
+	measure 'Forecast Revenue' =
+			
+			SUM ( 'revenue_forecast_monthly'[forecast_revenue] )
+		lineageTag: 6c13ebde-1368-4fa8-a2f7-bd73dd736588
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Lower Bound' =
+			
+			SUM ( 'revenue_forecast_monthly'[lower_bound] )
+		lineageTag: c073b85f-a9d9-4f56-ad0a-0a7d2767fc27
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Upper Bound' =
+			
+			SUM ( 'revenue_forecast_monthly'[upper_bound] )
+		lineageTag: c238e5d5-9c83-44eb-a332-9098cd2c547c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actual Revenue' =
+			
+			SUM ( 'revenue_forecast_monthly'[actual_revenue] )
+		lineageTag: c78cdabe-43bf-4959-a567-a38161cf2cb4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Horizon Months' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( 'revenue_forecast_monthly'[month] ),
+			    NOT ISBLANK ( 'revenue_forecast_monthly'[forecast_revenue] )
+			)
+		formatString: 0
+		lineageTag: 6a3078da-ce49-4d91-a2a9-515d6e0ef827
+
+	measure 'Forecast Interval Width' =
+			
+			[Forecast Upper Bound] - [Forecast Lower Bound]
+		lineageTag: 4eb42014-d318-402f-8b0d-434881a376a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Interval Width %' =
+			
+			DIVIDE (
+			    [Forecast Interval Width],
+			    [Forecast Revenue],
+			    0
+			)
+		lineageTag: 513df421-7038-4234-9e20-0b9288526eb3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Forecast Revenue' =
+			
+			VAR NextForecastMonth =
+			    CALCULATE (
+			        MIN ( 'revenue_forecast_monthly'[month] ),
+			        REMOVEFILTERS ( 'revenue_forecast_monthly' ),
+			        NOT ISBLANK ( 'revenue_forecast_monthly'[forecast_revenue] )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Forecast Revenue],
+			        REMOVEFILTERS ( 'revenue_forecast_monthly' ),
+			        'revenue_forecast_monthly'[month] = NextForecastMonth
+			    )
+		lineageTag: ba0e888b-3e57-461b-8711-943e906a3447
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Forecast Lower Bound' =
+			
+			VAR NextForecastMonth =
+			    CALCULATE (
+			        MIN ( 'revenue_forecast_monthly'[month] ),
+			        REMOVEFILTERS ( 'revenue_forecast_monthly' ),
+			        NOT ISBLANK ( 'revenue_forecast_monthly'[forecast_revenue] )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Forecast Lower Bound],
+			        REMOVEFILTERS ( 'revenue_forecast_monthly' ),
+			        'revenue_forecast_monthly'[month] = NextForecastMonth
+			    )
+		lineageTag: 729f5f9c-80b3-4edb-96b1-17617fbbbbbd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Forecast Upper Bound' =
+			
+			VAR NextForecastMonth =
+			    CALCULATE (
+			        MIN ( 'revenue_forecast_monthly'[month] ),
+			        REMOVEFILTERS ( 'revenue_forecast_monthly' ),
+			        NOT ISBLANK ( 'revenue_forecast_monthly'[forecast_revenue] )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Forecast Upper Bound],
+			        REMOVEFILTERS ( 'revenue_forecast_monthly' ),
+			        'revenue_forecast_monthly'[month] = NextForecastMonth
+			    )
+		lineageTag: a7732ad1-da1f-4eba-9bb7-80768b844f87
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Start Month' =
+			
+			CALCULATE (
+			    MIN ( 'revenue_forecast_monthly'[month] ),
+			    REMOVEFILTERS ( 'revenue_forecast_monthly' ),
+			    NOT ISBLANK ( 'revenue_forecast_monthly'[forecast_revenue] )
+			)
+		formatString: mmmm yyyy
+		lineageTag: a2229b94-e430-4759-80fb-99696dcbdc1d
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Latest Forecast Interval Width' =
+			
+			[Latest Forecast Upper Bound] - [Latest Forecast Lower Bound]
+		lineageTag: b56854fc-119b-4113-9f49-a74a874c374b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Forecast Interval Width %' =
+			
+			DIVIDE (
+			    [Latest Forecast Interval Width],
+			    [Latest Forecast Revenue],
+			    0
+			)
+		lineageTag: 7d22bf95-24f7-4c72-aaef-440b494d11f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Model' =
+			
+			CALCULATE (
+			    SELECTEDVALUE ( 'revenue_forecast_monthly'[forecast_type] ),
+			    'revenue_forecast_monthly'[forecast_type] <> "actual"
+			)
+		lineageTag: d3e35d44-8164-4a04-89ce-4ae60520f70e
+
+	column month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d94a4c66-d42b-4716-9339-5d3233211700
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_revenue
+		dataType: double
+		lineageTag: 9d3ddee3-991d-435d-a5d3-cd1d49883f56
+		summarizeBy: sum
+		sourceColumn: actual_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column forecast_revenue
+		dataType: double
+		lineageTag: 2ba7e497-0e46-4fe3-8020-6e11326eb415
+		summarizeBy: sum
+		sourceColumn: forecast_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lower_bound
+		dataType: double
+		lineageTag: be174b9e-0433-432b-b9fa-daeca3512425
+		summarizeBy: sum
+		sourceColumn: lower_bound
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upper_bound
+		dataType: double
+		lineageTag: 9e4f810b-a83b-42b6-9c0d-d13f3a85d9d0
+		summarizeBy: sum
+		sourceColumn: upper_bound
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column forecast_type
+		dataType: string
+		lineageTag: 0fbe4ddf-8ef1-41f7-b513-3fe8089b55f4
+		summarizeBy: none
+		sourceColumn: forecast_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition revenue_forecast_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\analytics\revenue_forecast_monthly.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

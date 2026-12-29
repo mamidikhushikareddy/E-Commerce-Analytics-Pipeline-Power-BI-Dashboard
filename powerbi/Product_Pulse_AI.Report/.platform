@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Product_Pulse_AI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9b3dc082-da87-47e3-ab70-1885ead95696"
+  }
+}

@@ -1,234 +1,164 @@
-# E-Commerce Analytics Pipeline & Power BI Dashboard
+# Product Pulse AI
+### Governed E-Commerce Analytics Pipeline & Enterprise-Ready Power BI Reporting
 
-End-to-end analytics engineering project on the **Olist Brazilian E-Commerce Public Dataset**. It turns nine raw CSV files into a dimensional warehouse, validated analytical marts, revenue decomposition, review sentiment analysis, AI-assisted decision reasoning, and a Power BI dashboard.
+Product Pulse AI transforms historical Olist marketplace data into validated retail intelligence. It helps business leaders answer **what changed, which products and markets contributed, how customers responded, and how much confidence to place in the data**.
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Tests](https://img.shields.io/badge/tests-539%20passed-brightgreen)
-![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
+The project combines a Python data pipeline, dimensional Parquet warehouse, analytical marts, review evidence and forecasting with an interactive Power BI semantic model. The enhanced BI layer is version-controlled as a Power BI Project (PBIP), with documented performance measurements, a demonstration security role, and a maintenance/release workflow.
 
----
+> **Status:** desktop BI upgrade completed with a local historical snapshot; production Power BI Service deployment, refresh gateway, access assignment and production monitoring require an appropriately licensed tenant and validated deployment.
 
-## Table of Contents
+![Product Pulse enterprise architecture](docs/images/product-pulse-enterprise-architecture.png)
 
-- [Highlights](#highlights)
-- [Architecture](#architecture)
-- [Key Components](#key-components)
-- [Tech Stack](#tech-stack)
-- [Repository Structure](#repository-structure)
-- [Getting Started](#getting-started)
-- [Running the Pipeline](#running-the-pipeline)
-- [Dataset](#dataset)
-- [Power BI Dashboard](#power-bi-dashboard)
-- [Limitations](#limitations)
-- [Roadmap](#roadmap)
+## Results and differentiators
 
----
+| Area | Outcome |
+| --- | --- |
+| Business reporting | 11 existing report pages preserved and redesigned |
+| Visual workload | 161 → 116 containers in the Phase 2 metadata snapshot (45 fewer, ~28%); later interactive controls are additional |
+| Query performance | Monthly review query averaged 222.33 → 23.33 ms cold and 120.33 → 12.00 ms warm in DAX Studio |
+| Semantic model | Dedicated purchase/review calendars, corrected purchase-date type, DAX measure folders and explicit distinct-count KPIs |
+| Portability | One `ProjectRoot` Power Query parameter for external source paths |
+| Interactivity | Dynamic Sales Metric field parameter, category/year slicers, product-ID drillthrough; reset/navigation controls configured through the Desktop workflow |
+| Security | `Regional_SP_Demo` static RLS demonstration; independent marts denied rather than exposing unrestricted national aggregates |
+| Operations | Versioned report/model metadata, data trust page, performance benchmark and BI maintenance runbook |
 
-## Highlights
-
-- **Dimensional warehouse** with 3 fact tables and 7 dimension tables (about 1.5M rows in total, including a 1M-row geography dimension)
-- **Data quality framework** with 44 configurable rules, severity levels, and machine-readable results
-- **4 analytical marts** (customer, market, product, product-market monthly) with grain validation
-- **Revenue decomposition** with a monthly bridge that reconciles to within about 1e-10
-- **Customer voice analysis** of 99,224 reviews, with sentiment predictions for the 42,687 that contain text
-- **AI-assisted decision reasoning** that is evidence-grounded and flagged for human review
-- **539 automated tests** (pytest)
-
----
-
-## Architecture
+## Architecture and business purpose
 
 ```mermaid
-flowchart TD
-    A[Olist raw CSVs] --> B[Staging & source validation]
-    B --> C[Warehouse: fact & dimension tables]
-    C --> D[Analytical marts]
-    D --> E[Revenue decomposition]
-    D --> F[Customer voice / sentiment]
-    E --> G[AI-assisted decision reasoning]
-    F --> G
-    G --> H[Power BI dashboard]
+flowchart LR
+  A[Olist historical CSVs] --> B[Validation and typed staging]
+  B --> C[Parquet dimensional warehouse]
+  C --> D[Product, customer, market marts]
+  D --> E[Revenue bridge and forecast]
+  C --> F[Review evidence and measures]
+  C --> G[Power BI semantic model]
+  D --> G
+  E --> G
+  F --> G
+  B --> H[Rule-level DQ evidence]
+  H --> G
+  G --> I[Interactive decision-support report]
+  I --> J[Retail, product and CX decisions]
+  K[PBIP Git + DAX Studio + RLS] -. governance .-> G
+  K --> L[Controlled release and refresh workflow]
+  L -. tenant dependent .-> I
 ```
 
-Data quality checks, automated tests, and version control apply across all stages.
+The existing upstream project includes sentiment, complaint-evidence and AI-assisted reasoning modules. The current report's Customer Voice pages use imported review-rating/text-coverage measures; live AI inference is not required for the report to work. AI-assisted recommendations remain subject to human review.
 
----
+## Business dashboard
 
-## Key Components
+| Page | Decision supported |
+| --- | --- |
+| Executive Overview | Sales, distinct item orders and customers, category contribution, dynamic sales metric |
+| Customer Voice | Review volume, satisfaction, low-rating and text coverage signals |
+| Review Diagnostics | Month-level review changes and distributions |
+| Product Performance | Category contribution, top products and revenue trends |
+| Product Health | Product-ID drillthrough, revenue decline and product risk |
+| Customer Performance | Customer lifecycle/status and revenue contribution |
+| Market Intelligence | Revenue and order activity by ZIP-prefix market |
+| Revenue & Business Drivers | Changes associated with order volume and average order value |
+| Executive / Product Pulse | Operating signals and trend monitoring |
+| Revenue Forecast | Historical forecast outputs, model evaluation and uncertainty |
+| Data Trust & Governance | Data-rule results, warning/critical failures and investigation |
 
-### 1. Dimensional Warehouse
+### Metric contracts
 
-| Table | Rows |
-|---|---:|
-| `fact_order` | 99,441 |
-| `fact_order_item` | 112,650 |
-| `fact_payment` | 103,886 |
-| `fact_review` | 99,224 |
-| `dim_date` | 1,561 |
-| `dim_customer` | 99,441 |
-| `dim_product` | 32,951 |
-| `dim_seller` | 3,095 |
-| `dim_category` | 71 |
-| `dim_geography` | 1,000,163 |
+- Revenue denotes merchandise item-price revenue; freight is separately reported. Currency is BRL.
+- Orders with items count distinct orders represented in item lines; customers with items count distinct buyers associated with those orders.
+- Summed market customer counts are customer-month occurrences, not unique buyers across multiple months.
+- Revenue decomposition is an arithmetic reconciliation, not causal attribution.
+- Forecasts are historical stored model outputs, not live predictions.
+- DQ status distinguishes no data, failures, warnings and pass; affected rule-record hits can overlap.
 
-### 2. Data Quality
+## Measured performance
 
-A configurable framework of **44 rules** writes its results to:
+The same monthly review-text coverage query was benchmarked in DAX Studio 3.6.2 under three cold and three warm runs per model.
 
-- `data/processed/quality/dq_results.csv`
-- `data/processed/quality/dq_summary.json`
+| Metric | Original PBIX | Upgraded PBIP | Reduction |
+| --- | ---: | ---: | ---: |
+| Cold-cache average | 222.33 ms | 23.33 ms | 89.51% |
+| Warm-cache average | 120.33 ms | 12.00 ms | 90.03% |
+| Cold Storage Engine average | 51.33 ms | 7.33 ms | 85.72% |
 
-Latest run: 38 rules pass and 6 fail. All 6 failures are warning-level (no critical failures) and affect 2,058 records in total. They are reported rather than hidden.
+This was a small user-executed local benchmark of one DAX query, not a guarantee of report-wide or Service latency. The two models' row-by-row output equivalence and machine load were not independently verified. The full recorded methodology, query, numbers and VertiPaq evidence are in [benchmark results](powerbi/performance/PHASE2_BENCHMARK_RESULTS.md).
 
-### 3. Analytical Marts
+VertiPaq Analyzer identified high-cardinality identifiers as the principal memory consumers. Required order/customer relationships and buyer identifiers were retained rather than performing an unjustified warehouse-key migration. A before/after model-size reduction was not measured.
 
-| Mart | Rows |
-|---|---:|
-| Customer performance | 97,319 |
-| Market performance | 69,722 |
-| Product performance | 94,591 |
-| Product-market monthly | 102,171 |
+## Technical stack
 
-Row counts depend on each mart's defined grain.
+| Layer | Tools |
+| --- | --- |
+| Ingestion and transformation | Python 3.11, Pandas, NumPy, PyArrow, YAML |
+| Storage/modeling | CSV, Parquet, dimensional facts and dimensions, analytical marts |
+| BI | Power BI Desktop, Power Query M, DAX, PBIP, PBIR, TMDL |
+| Performance diagnostics | DAX Studio, Server Timings, Benchmark, VertiPaq Analyzer, Performance Analyzer |
+| Security and operations | RLS demonstration, source parameters, Git, release/refresh incident runbook |
+| Upstream analytics | Review sentiment, complaint evidence, forecasting and optional LLM reasoning |
+| Quality | Rule-based validation, metric contracts, static PBIR audit |
 
-### 4. Revenue Decomposition
+## Repository layout
 
-A monthly bridge that explains revenue movement in interpretable components.
-
-- 24 monthly records, with no duplicate grain
-- Maximum reconciliation difference of about 9.79e-11
-- September 2018 is a partial month
-
-The reconciliation confirms the arithmetic is consistent. It does not by itself establish the business cause of each movement.
-
-### 5. Customer Voice Analytics
-
-Processes review text and produces sentiment predictions.
-
-- 99,224 reviews processed
-- 42,687 with text (all received a sentiment prediction)
-- 56,537 without text
-
-### 6. AI-Assisted Decision Reasoning
-
-Uses a language-model API to generate evidence-grounded reasoning. A verified batch of 6 records is stored at `data/processed/marts/mart_llm_decision_reasoning.parquet` and passed checks for unique IDs, evidence grounding, and human-review flags.
-
-AI output is decision support, not an approved business decision, so human review is required.
-
----
-
-## Tech Stack
-
-| Area | Tools |
-|---|---|
-| Language | Python 3.11 |
-| Data processing | Pandas, NumPy, PyArrow |
-| Storage | Parquet, CSV |
-| Modeling | Staging layer, star schema, analytical marts |
-| AI | Language-model API |
-| BI | Microsoft Power BI |
-| Testing | pytest |
-| Config | YAML |
-
----
-
-## Repository Structure
-
-```
+```text
 .
-├── configs/       # Project and data quality configuration (YAML)
-├── docs/          # Documentation and runbook (docs/RUNBOOK.md)
-├── scripts/       # Pipeline entry points and validation scripts
-├── src/           # Reusable project modules
-├── tests/         # Automated tests
+├── configs/                          # Pipeline and quality rules
+├── docs/
+│   ├── ARCHITECTURE.md                # Baseline architecture and grains
+│   ├── BI_PHASE2.md                   # Phase 2 implementation
+│   ├── BI_OPERATIONS.md               # Final operational/deployment runbook
+│   └── images/                       # Architecture and optional report screenshots
+├── powerbi/
+│   ├── Product_Pulse_AI.pbix          # Original report / fallback, if retained
+│   ├── Product_Pulse_AI/              # Exported PBIP project
+│   │   ├── Product_Pulse_AI.pbip
+│   │   ├── Product_Pulse_AI.Report/
+│   │   └── Product_Pulse_AI.SemanticModel/
+│   ├── performance/
+│   │   ├── queries/
+│   │   ├── PHASE2_BENCHMARK.md
+│   │   └── PHASE2_BENCHMARK_RESULTS.md
+│   └── themes/
+├── scripts/
+│   └── recover_powerbi_sources.py     # Optional historical import recovery
+├── src/                               # Reusable pipeline modules
+├── tests/                             # Existing tests
 ├── pyproject.toml
 └── README.md
 ```
 
-These folders are created locally when you run the project and are not stored in the repository: `data/raw/`, `data/processed/`, `logs/`, `outputs/`.
+Paths for PBIP may vary depending on where the project was exported. Local source files under `data/` and `outputs/`, local .pbi cache, raw VPAX and credentials are not required in Git.
 
----
+## Open and maintain the report
 
-## Getting Started
+1. Install Power BI Desktop and optionally DAX Studio 3.4+.
+2. Make the processed historical source files available locally (see below).
+3. Open the upgraded `Product_Pulse_AI.pbip`.
+4. Set **Home → Transform data → Edit parameters → ProjectRoot** to the folder containing `data/` and `outputs/`. Do not use the PBIP folder as the data root unless it is also the pipeline root.
+5. Refresh locally. Review the Data Trust page and investigate new critical or warning results before release.
 
-**Prerequisites:** Python 3.11, Git, and Power BI Desktop (only to open the report).
+### Data provenance and reproduction
 
-```bash
-git clone https://github.com/mamidikhushikareddy/E-Commerce-Analytics-Pipeline-Power-BI-Dashboard.git
-cd E-Commerce-Analytics-Pipeline-Power-BI-Dashboard
+The source is the [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), containing nine historical CSV datasets (primarily 2016–2018). Obtain the original files according to the provider's terms; place them in `data/raw/` for a full pipeline reproduction.
 
-conda create -n ecommerce_analytics python=3.11 -y
-conda activate ecommerce_analytics
+The original project has Python pipeline entry points for quality checks, staging, warehouse and marts. Consult [the pipeline runbook](docs/RUNBOOK.md) for dependencies, forecasts and optional AI stages. The current BI upgrade recovered the imported historical snapshot from the original PBIX via DAX Studio Parquet exports when the original local source files were unavailable; it did **not** rerun the full pipeline. The recovery utility in `scripts/` restores the exact source schema required by the report, not the original raw dataset.
 
-pip install -e .
-```
+The recovered DQ source uses `outputs/data_quality/dq_results.csv`, while the upstream pipeline may write `data/processed/quality/dq_results.csv`. Verify which file is authoritative before changing the query. The current VertiPaq screenshot shows 33 DQ rows; earlier upstream documentation reported 44 rules. Do not interpret these as directly comparable without confirming scope and version.
 
-1. Download the dataset (see [Dataset](#dataset)) and place the nine CSV files in `data/raw/`.
-2. Only for the AI reasoning step, set your LLM API key as an environment variable. Check `configs/` and `docs/RUNBOOK.md` for the exact variable name.
+## Enterprise deployment and maintenance
 
----
+- **Implemented locally:** PBIP source model/report, parameterized data sources, dynamic field parameter, product drillthrough, benchmarked DAX refactor and a regional RLS demonstration.
+- **Tenant-dependent design:** separate Dev/Test/Prod workspaces and deployment pipelines where licensed, gateway-connected import refresh, Viewer access and assigned security roles, refresh history and alerts, usage monitoring, rollback.
+- **Not enabled or validated in production:** actual Service deployment, production dynamic RLS, scheduled refresh, incremental refresh and capacity-specific features.
 
-## Running the Pipeline
-
-Run the steps in this order:
-
-```bash
-python scripts/run_current_data_quality.py
-python scripts/run_staging.py
-python scripts/run_warehouse.py
-python scripts/run_customer_performance_mart.py
-python scripts/run_market_performance_mart.py
-python scripts/run_product_performance_mart.py
-python scripts/run_product_market_performance_monthly.py
-python scripts/run_revenue_decomposition.py
-python scripts/validate_revenue_decomposition.py
-```
-
-Run the tests:
-
-```bash
-python -m pytest -q
-```
-
-> **Note:** The AI reasoning workflow makes live API calls, and the Customer Voice build will not overwrite existing outputs by default. See `docs/RUNBOOK.md` before re-running either.
-
----
-
-## Dataset
-
-- **Source:** [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle)
-- **Contents:** orders, customers, products, sellers, payments, reviews, and geolocation (nine CSV files)
-- **Period:** approximately September 2016 to September 2018
-
-Follow the dataset provider's license and attribution terms if you redistribute the data.
-
----
-
-## Power BI Dashboard
-
-The report file is `Product_Pulse_AI.pbix`. It is **not included in this repository** (it is untracked by Git). 
----
+See [BI Operations](docs/BI_OPERATIONS.md) for the deployment checklist, incident triage, refresh policy and release controls.
 
 ## Limitations
 
-- Six warning-level data quality rules still fail and need investigation.
-- The Customer Voice rebuild was blocked by the overwrite safeguard, so the persisted output file was not regenerated.
-- The dataset is historical, not live operational data.
-- AI-generated reasoning always requires human review.
-- Business impact has not been measured; the use cases are decision support.
-
----
-
-## Roadmap
-
-- [ ] Provide a complete dependency manifest for one-command setup
-- [ ] Investigate and document the six failing data quality rules
-- [ ] Add data freshness checks and pipeline observability
-- [ ] Document metric definitions and the Power BI semantic model
-- [ ] Improve traceability from source evidence to reviewed AI decisions
-- [ ] Add dashboard screenshots and a business case study
-
----
+- This is a historical analytics and BI portfolio project, not a live enterprise production system.
+- A local RLS demonstration is not a production authorization design; the aggregated marts do not all have a secure regional key.
+- Data freshness depends on the upstream pipeline and source snapshot. Refresh alone does not retrain the historical forecast.
+- User-reported local interaction fixes are retained in the saved Desktop project; Service behavior remains tenant-dependent.
+- No financial business impact or production latency guarantee is claimed.
 
 ## Author
 

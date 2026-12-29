@@ -1,0 +1,92 @@
+relationship AutoDetected_665e09ff-a596-4a08-b408-6dbf51565dd6
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_order.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship AutoDetected_9acd55d2-4e86-4079-becd-0a48d68263dc
+	fromColumn: fact_order_item.product_id
+	toColumn: dim_product.product_id
+
+relationship AutoDetected_84b78573-3646-46e4-857d-5b2d70f24dab
+	fromColumn: dim_product.product_category_name
+	toColumn: dim_category.product_category_name
+
+relationship AutoDetected_bb2f9eec-5357-4d47-8596-1623659b61aa
+	fromColumn: fact_order_item.seller_id
+	toColumn: dim_seller.seller_id
+
+relationship AutoDetected_55e9ca99-04b5-490d-8225-5d348058db28
+	fromColumn: fact_order_item.order_id
+	toColumn: fact_order.order_id
+
+relationship AutoDetected_c08e64ac-18d6-4785-a63f-0cdf95b49467
+	fromColumn: fact_payment.order_id
+	toColumn: fact_order.order_id
+
+relationship AutoDetected_9d258748-1a2a-47f9-a220-de85b0d6f969
+	fromColumn: fact_review.order_id
+	toColumn: fact_order.order_id
+
+relationship 29f17402-beaf-8758-2ba2-b53fb50cd2a8
+	fromColumn: fact_order.order_purchase_date
+	toColumn: dim_date.date
+
+relationship dae3fe02-a4bc-2450-6e1b-36187b8002b4
+	fromColumn: fact_review.review_creation_date_only
+	toColumn: dim_review_date.date
+
+relationship 086b4afd-3208-e33d-caea-0f91f6e5239b
+	isActive: false
+	fromColumn: fact_order.order_approved_date
+	toColumn: dim_date.date
+
+relationship aeec5d54-07c9-75b8-077d-41ce3305a3d1
+	isActive: false
+	fromColumn: fact_order.order_delivered_carrier_date
+	toColumn: dim_date.date
+
+relationship f3a70189-870a-8d31-7ec3-08ab4c4b12d6
+	isActive: false
+	fromColumn: fact_order.order_delivered_carrier_date_only
+	toColumn: dim_date.date
+
+relationship 0d4525c2-0673-baa5-3100-beb052bbe83d
+	isActive: false
+	fromColumn: fact_order.order_delivered_customer_date_only
+	toColumn: dim_date.date
+
+relationship c8a69cbb-5540-c3a4-505c-cd5e3a37e78a
+	isActive: false
+	fromColumn: fact_order.order_estimated_delivery_date_only
+	toColumn: dim_date.date
+
+relationship AutoDetected_94d2670d-afc2-4f40-9930-771790ac55b2
+	fromColumn: mart_product_performance_daily.product_id
+	toColumn: dim_product.product_id
+
+relationship AutoDetected_44c00b29-7936-455a-a73a-66f3177b5603
+	isActive: false
+	fromColumn: mart_product_performance_daily.product_category_name
+	toColumn: dim_category.product_category_name
+
+relationship 1fd0aa33-5a8a-91de-d2eb-34acfc884193
+	fromColumn: mart_product_performance_daily.date
+	toColumn: dim_date.date
+
+relationship da136688-3863-4bee-c432-859f0d7783b6
+	fromColumn: mart_customer_performance_monthly.month
+	toColumn: dim_date.date
+
+relationship 4e963264-d71f-fec0-02e3-47df0e896958
+	fromColumn: mart_market_performance_monthly.month
+	toColumn: dim_date.date
+
+relationship 8f914337-b2ec-7dbe-fc15-481b1b642326
+	fromColumn: revenue_decomposition_monthly.month
+	toColumn: dim_date.date
+
+relationship 06fdc16a-2cba-3109-9621-a18f291cbd6c
+	fromColumn: revenue_forecast_monthly.month
+	toColumn: dim_date.date
+

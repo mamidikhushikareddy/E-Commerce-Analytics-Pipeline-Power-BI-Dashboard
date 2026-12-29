@@ -1,0 +1,165 @@
+table revenue_decomposition_monthly
+	lineageTag: 0cafab7c-8a26-44b9-ad4c-19eccc829130
+
+	measure 'Total Decomposition Revenue' =
+			
+			SUM('revenue_decomposition_monthly'[revenue])
+		lineageTag: 575e9722-752b-4e28-9b41-4df403621847
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Volume Effect' =
+			
+			SUM('revenue_decomposition_monthly'[order_volume_effect])
+		lineageTag: 3f8ea43c-543f-4af4-bc51-99e5607a41c3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AOV Effect' =
+			
+			SUM('revenue_decomposition_monthly'[avg_order_value_effect])
+		lineageTag: 6249c0cf-baee-4398-9246-c6c204332258
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Change' =
+			
+			SUM('revenue_decomposition_monthly'[revenue_change])
+		lineageTag: 76ba8e95-4b17-47c0-9a74-ff82258d19a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Decomposition Reconciliation' =
+			
+			[Revenue Change] - [Order Volume Effect] - [AOV Effect]
+		lineageTag: f3e553a4-512e-4929-99f4-c09a827f098d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column month
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f9dccf20-5b2d-4946-b9eb-1771c4adc042
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: 3beff868-4b76-4636-9230-0eb349d0dd5b
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: f542ebfb-7426-481c-92d9-9b68d385d4ae
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ca934ec8-ddea-4277-992c-95357e74a74d
+		summarizeBy: sum
+		sourceColumn: order_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d1fb3357-ecf2-481c-8035-217dd2208eab
+		summarizeBy: sum
+		sourceColumn: customer_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_order_value
+		dataType: double
+		lineageTag: e67273f8-e6db-4959-95f3-4a9e89003075
+		summarizeBy: sum
+		sourceColumn: avg_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column revenue_per_customer
+		dataType: double
+		lineageTag: ceeccf3e-abfd-42fb-b120-3c4528be2b4f
+		summarizeBy: sum
+		sourceColumn: revenue_per_customer
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column revenue_change
+		dataType: double
+		lineageTag: d1aae8fc-2ca5-4de1-979f-935de252c896
+		summarizeBy: sum
+		sourceColumn: revenue_change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_count_change
+		dataType: double
+		lineageTag: 482ebcda-3fed-42a2-8186-7af53acc65ce
+		summarizeBy: sum
+		sourceColumn: order_count_change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_order_value_change
+		dataType: double
+		lineageTag: 4711a869-977f-4036-8dca-5b1ac87ee698
+		summarizeBy: sum
+		sourceColumn: avg_order_value_change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_volume_effect
+		dataType: double
+		lineageTag: 97d6511f-2ab1-4f0d-a326-09c92cefe3e5
+		summarizeBy: sum
+		sourceColumn: order_volume_effect
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_order_value_effect
+		dataType: double
+		lineageTag: 4259b60f-9292-4639-aa63-e08efa5c1654
+		summarizeBy: sum
+		sourceColumn: avg_order_value_effect
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition revenue_decomposition_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\analytics\revenue_decomposition_monthly.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

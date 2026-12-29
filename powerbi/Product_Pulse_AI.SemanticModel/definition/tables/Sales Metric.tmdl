@@ -1,0 +1,49 @@
+table 'Sales Metric'
+	lineageTag: fb93cf68-f219-4f8d-adfd-8177a5b36cf7
+
+	column 'Sales Metric'
+		lineageTag: 8f0d7e5f-2f23-4e21-8fd1-0de93a98540b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Sales Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Sales Metric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Metric Fields'
+		isHidden
+		lineageTag: 996e1faf-5b1d-41f4-b3a5-a1f3c562d8fe
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Sales Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Metric Order'
+		isHidden
+		formatString: 0
+		lineageTag: c7c3471f-9a75-4603-bfe2-b6912b8e62cb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Metric' = calculated
+		mode: import
+		source =
+				{
+				    ("Total Revenue", NAMEOF('Measures (2)'[Total Revenue]), 0),
+				    ("Orders with Item Lines", NAMEOF('Measures (2)'[Orders with Item Lines]), 1),
+				    ("Item Revenue per Order", NAMEOF('Measures (2)'[Item Revenue per Order]), 2)
+				}
+
+	annotation PBI_Id = 84a4485ca34f4e359059e8be04ee9223
+

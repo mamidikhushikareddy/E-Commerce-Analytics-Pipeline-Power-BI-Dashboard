@@ -1,0 +1,9 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    'revenue_decomposition_monthly'[month],
+    "Revenue Change", 'revenue_decomposition_monthly'[Revenue Change],
+    "Order Volume Effect", 'revenue_decomposition_monthly'[Order Volume Effect],
+    "AOV Effect", 'revenue_decomposition_monthly'[AOV Effect],
+    "Reconciliation", 'revenue_decomposition_monthly'[Decomposition Reconciliation]
+)
+ORDER BY 'revenue_decomposition_monthly'[month]

@@ -1,0 +1,90 @@
+table fact_review
+	lineageTag: 61361bd2-26e2-4966-9814-2d0718df9694
+
+	column review_id
+		dataType: string
+		lineageTag: e45f5f21-4765-458d-90f3-a2a3052eb6c3
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 6c50f835-5115-4958-a3ca-fd5281279747
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: dfaa0007-1411-4f30-be18-e9e740d63e0f
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_title
+		dataType: string
+		lineageTag: 73b46969-cbaf-4969-a2c4-aaeac3c9b915
+		summarizeBy: none
+		sourceColumn: review_comment_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment_message
+		dataType: string
+		lineageTag: 7e87bd11-e48f-4f2d-9001-317a576489e7
+		summarizeBy: none
+		sourceColumn: review_comment_message
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: de36c738-a954-4b2b-b31a-56d7a13dd8df
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_answer_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1f1c8c77-c913-4f42-b69d-6ba048f6afe7
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date_only
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb3cbdce-7eae-4760-9d12-c8ee30bd3d0a
+		summarizeBy: none
+		sourceColumn: review_creation_date_only
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fact_review = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\warehouse\fact_review.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]),
+				    #"Added Custom" = Table.AddColumn(Source, "review_creation_date_only", each Date.From([review_creation_date])),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "review_date_test", each Date.From([review_creation_date])),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom1",{"review_date_test"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

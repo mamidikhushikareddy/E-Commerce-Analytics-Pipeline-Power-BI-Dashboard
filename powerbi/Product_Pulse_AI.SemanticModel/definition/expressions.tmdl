@@ -1,0 +1,7 @@
+expression ProjectRoot = "C:\Users\khush\Downloads\product Pulse Project\Product_Pulse" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 585b3c8e-4542-5184-89c5-f43f228161b0
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

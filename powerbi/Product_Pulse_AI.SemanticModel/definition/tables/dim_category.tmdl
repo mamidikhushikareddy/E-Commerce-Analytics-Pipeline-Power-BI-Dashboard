@@ -1,0 +1,31 @@
+table dim_category
+	lineageTag: 01003a5d-afcc-4666-a417-cb7b4d441691
+
+	column product_category_name
+		dataType: string
+		lineageTag: bb57309c-5959-4003-b8d4-ed0d90cdb102
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: d14a333a-c4da-43a2-8359-cd0ad5cf094e
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_category = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\warehouse\dim_category.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

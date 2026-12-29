@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "5389a0c8d66e8304ce8d",
+  "position": {
+    "x": 308,
+    "y": 673,
+    "z": 7000,
+    "height": 377,
+    "width": 626.4,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_evaluation"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "revenue_forecast_evaluation.model",
+              "nativeQueryRef": "model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_evaluation"
+                    }
+                  },
+                  "Property": "wape"
+                }
+              },
+              "queryRef": "revenue_forecast_evaluation.wape",
+              "nativeQueryRef": "wape"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_evaluation"
+                    }
+                  },
+                  "Property": "mae"
+                }
+              },
+              "queryRef": "revenue_forecast_evaluation.mae",
+              "nativeQueryRef": "mae"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_evaluation"
+                    }
+                  },
+                  "Property": "rmse"
+                }
+              },
+              "queryRef": "revenue_forecast_evaluation.rmse",
+              "nativeQueryRef": "rmse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_evaluation"
+                    }
+                  },
+                  "Property": "bias"
+                }
+              },
+              "queryRef": "revenue_forecast_evaluation.bias",
+              "nativeQueryRef": "bias"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "revenue_forecast_evaluation"
+                    }
+                  },
+                  "Property": "selected"
+                }
+              },
+              "queryRef": "revenue_forecast_evaluation.selected",
+              "nativeQueryRef": "selected"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Model evaluation • WAPE / MAE / RMSE / bias'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142B46'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

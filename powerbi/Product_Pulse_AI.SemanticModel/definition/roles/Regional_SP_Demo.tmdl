@@ -1,0 +1,23 @@
+role Regional_SP_Demo
+	modelPermission: read
+
+	tablePermission dim_customer = [customer_state] = "SP"
+
+	tablePermission mart_product_performance_daily = FALSE()
+
+	tablePermission mart_customer_performance_monthly = FALSE()
+
+	tablePermission mart_market_performance_monthly = FALSE()
+
+	tablePermission revenue_decomposition_monthly = FALSE()
+
+	tablePermission revenue_forecast_monthly = FALSE()
+
+	tablePermission revenue_forecast_evaluation = FALSE()
+
+	tablePermission dq_results = FALSE()
+
+	tablePermission dim_category
+
+	annotation PBI_Id = 93a8fe9afc4341189ff767e3bf66a1d4
+

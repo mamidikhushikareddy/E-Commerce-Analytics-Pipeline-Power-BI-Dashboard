@@ -1,0 +1,798 @@
+table 'Measures (2)'
+	lineageTag: e9aba13f-d41f-4287-8416-0ba108d3926d
+
+	measure 'Total Revenue' =
+			
+			SUM ( fact_order_item[price] )
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: ec1d82f5-2c6f-4574-bd2d-3d42b104c16d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Orders' =
+			
+			DISTINCTCOUNT ( fact_order[order_id] )
+		formatString: 0
+		displayFolder: 01 Sales KPIs
+		lineageTag: 89e1d2b3-cda7-416f-ae7c-2ec8534692fa
+
+	measure 'Total Item Lines' =
+			
+			COUNTROWS ( fact_order_item )
+		formatString: 0
+		displayFolder: 01 Sales KPIs
+		lineageTag: d0b5a2c9-2de8-4289-be06-229d1386f973
+
+	measure 'Average Order Value' =
+			
+			DIVIDE (
+			    [Total Revenue],
+			    [Total Orders],
+			    0
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: 01db26eb-c78b-487f-a25e-e4f328507e01
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Freight' =
+			
+			SUM ( fact_order_item[freight_value] )
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: f4b4be59-ec8a-4f03-a714-b8a9eb072778
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Customers' =
+			
+			DISTINCTCOUNT ( dim_customer[customer_unique_id] )
+		formatString: 0
+		displayFolder: 01 Sales KPIs
+		lineageTag: 36a99474-193b-45c7-975b-c91cad6f0270
+
+	measure 'Revenue per Customer' =
+			
+			DIVIDE (
+			    [Total Revenue],
+			    [Total Customers],
+			    0
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: daec67b1-78b0-4a20-9faa-bead5f208e47
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Revenue per Item Line' =
+			
+			DIVIDE (
+			    [Total Revenue],
+			    [Total Item Lines],
+			    0
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: 5aa94509-6606-43c5-a913-4ae9f2ab388e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Average Freight per Order' =
+			
+			DIVIDE (
+			    [Total Freight],
+			    [Total Orders],
+			    0
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: 820d31e8-c886-4dd8-95df-d8b02a719ff2
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Orders per Customer' =
+			
+			DIVIDE (
+			    [Total Orders],
+			    [Total Customers],
+			    0
+			)
+		formatString: 0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: c0c9fa8a-e8ed-4559-896f-d93f460c9243
+
+	measure 'Total Payment Value' =
+			
+			SUM ( fact_payment[payment_value] )
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 03 Payment
+		lineageTag: 43198c43-b4f5-4753-9762-0aa36bbe65dd
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Reviews' = COUNTROWS ( fact_review )
+		formatString: #,0
+		displayFolder: 04 Reviews
+		lineageTag: 950d9588-03ce-44ff-aee1-a16e47e081f5
+
+	measure 'Low-Rating Reviews' = CALCULATE ( [Total Reviews], KEEPFILTERS ( fact_review[review_score] IN { 1, 2 } ) )
+		formatString: 0
+		displayFolder: 04 Reviews
+		lineageTag: 6ed74f0f-2d0e-44ce-a139-797d736d9033
+
+	measure 'Low-Rating Review Rate' =
+			
+			DIVIDE (
+			    [Low-Rating Reviews],
+			    [Total Reviews],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Reviews
+		lineageTag: 9154167c-3ea2-42ca-8f1a-9f4f19c3a904
+
+	measure 'Text-Bearing Reviews' = CALCULATE ( [Total Reviews], KEEPFILTERS ( NOT ISBLANK ( fact_review[review_comment_title] ) || NOT ISBLANK ( fact_review[review_comment_message] ) ) )
+		formatString: 0
+		displayFolder: 04 Reviews
+		lineageTag: 2042e776-b398-483a-845a-6236f2596620
+
+	measure 'Review Text Coverage' =
+			
+			DIVIDE (
+			    [Text-Bearing Reviews],
+			    [Total Reviews],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Reviews
+		lineageTag: 00814e2d-05bf-46b5-9ce2-60d173c28d24
+
+	measure 'Orders with Item Lines' =
+			
+			DISTINCTCOUNT ( fact_order_item[order_id] )
+		formatString: 0
+		displayFolder: 01 Sales KPIs
+		lineageTag: cd67cf69-a9f6-4b05-8467-a4a2427315c9
+
+	measure 'Products Sold' =
+			
+			DISTINCTCOUNT ( fact_order_item[product_id] )
+		formatString: 0
+		displayFolder: 01 Sales KPIs
+		lineageTag: 9d0a6de0-6bdb-4867-ab32-341790409cb4
+
+	measure 'Sellers with Sales' =
+			
+			DISTINCTCOUNT ( fact_order_item[seller_id] )
+		formatString: 0
+		displayFolder: 06 Rankings
+		lineageTag: 224c59b9-541f-4e36-b2aa-ca8aac58abe4
+
+	measure 'Item Lines per Order' =
+			
+			DIVIDE (
+			    [Total Item Lines],
+			    [Orders with Item Lines],
+			    0
+			)
+		formatString: 0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: 27ffa41c-a6cb-4522-a820-6769d8eb01b8
+
+	measure 'Freight-to-Revenue Ratio' =
+			
+			DIVIDE (
+			    [Total Freight],
+			    [Total Revenue],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 01 Sales KPIs
+		lineageTag: 5af55058-8a64-46e7-8fef-8b2bb6a58721
+
+	measure 'Previous Month Revenue' =
+			
+			CALCULATE (
+			    [Total Revenue],
+			    DATEADD (
+			        dim_date[date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 02 Time Intelligence
+		lineageTag: b529b81b-3e53-4e04-8496-d269ec5b4d1d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Revenue Change MoM' =
+			
+			[Total Revenue] - [Previous Month Revenue]
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 02 Time Intelligence
+		lineageTag: 2b7be33c-c15e-4084-bb92-4dfc76504e8c
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Revenue Growth MoM' =
+			
+			DIVIDE (
+			    [Revenue Change MoM],
+			    [Previous Month Revenue]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Time Intelligence
+		lineageTag: 36b4e606-6368-42e3-8c94-1075e4ebd5b8
+
+	measure 'Previous Month Orders' =
+			
+			CALCULATE (
+			    [Total Orders],
+			    DATEADD (
+			        dim_date[date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: 0
+		displayFolder: 02 Time Intelligence
+		lineageTag: 16bda0d3-4df2-419c-832c-2f2805f6721b
+
+	measure 'Orders Change MoM' =
+			
+			[Total Orders] - [Previous Month Orders]
+		formatString: 0
+		displayFolder: 02 Time Intelligence
+		lineageTag: f7bc44f6-efb7-4b22-a7ef-44498173dad1
+
+	measure 'Orders Growth MoM' =
+			
+			DIVIDE (
+			    [Orders Change MoM],
+			    [Previous Month Orders]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Time Intelligence
+		lineageTag: 647db667-6599-4820-afd4-655de9ae3113
+
+	measure 'Previous Month Item Lines' =
+			
+			CALCULATE (
+			    [Total Item Lines],
+			    DATEADD (
+			        dim_date[date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: 0
+		displayFolder: 02 Time Intelligence
+		lineageTag: 122c1554-c228-4e37-be7f-d873a6f1d098
+
+	measure 'Item Lines Change MoM' =
+			
+			[Total Item Lines] - [Previous Month Item Lines]
+		formatString: 0
+		displayFolder: 02 Time Intelligence
+		lineageTag: f32ea033-57aa-4060-b068-915526f44cfd
+
+	measure 'Item Lines Growth MoM' =
+			
+			DIVIDE (
+			    [Item Lines Change MoM],
+			    [Previous Month Item Lines]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Time Intelligence
+		lineageTag: 5d6768b2-53eb-4565-8b89-f0c91e2a4080
+
+	measure 'Previous Month AOV' =
+			
+			CALCULATE (
+			    [Average Order Value],
+			    DATEADD (
+			        dim_date[date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 02 Time Intelligence
+		lineageTag: b0715958-c361-4b14-a011-59f9dab95728
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'AOV Change MoM' =
+			
+			[Average Order Value] - [Previous Month AOV]
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 02 Time Intelligence
+		lineageTag: 16a53479-d336-4118-b65c-8ecd4c2d9e5f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'AOV Growth MoM' =
+			
+			DIVIDE (
+			    [AOV Change MoM],
+			    [Previous Month AOV]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Time Intelligence
+		lineageTag: 640dc1fa-a9df-4fd0-83a5-70b348ce60dc
+
+	measure 'Previous Month Freight' =
+			
+			CALCULATE (
+			    [Total Freight],
+			    DATEADD (
+			        dim_date[date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 02 Time Intelligence
+		lineageTag: e2651ac5-814e-421b-b2c0-95128cf8a6be
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Freight Change MoM' =
+			
+			[Total Freight] - [Previous Month Freight]
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 02 Time Intelligence
+		lineageTag: 1bb1353a-1197-4001-8016-6ef0770f5ee7
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Freight Growth MoM' =
+			
+			DIVIDE (
+			    [Freight Change MoM],
+			    [Previous Month Freight]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Time Intelligence
+		lineageTag: fea8169e-b300-42e1-8833-0d3235be93c0
+
+	measure 'Previous Month Customers' =
+			
+			CALCULATE (
+			    [Total Customers],
+			    DATEADD (
+			        dim_date[date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: 0
+		displayFolder: 02 Time Intelligence
+		lineageTag: 0beec0ea-a931-4c7a-b109-c071c2a6c26d
+
+	measure 'Customers Change MoM' =
+			
+			[Total Customers] - [Previous Month Customers]
+		formatString: 0
+		displayFolder: 02 Time Intelligence
+		lineageTag: 8b6e1fd0-7946-4238-aea7-9bfc87142dda
+
+	measure 'Customers Growth MoM' =
+			
+			DIVIDE (
+			    [Customers Change MoM],
+			    [Previous Month Customers]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Time Intelligence
+		lineageTag: 20026d3a-8eb4-4391-beef-6927a13f8cd7
+
+	measure 'Revenue Contribution %' =
+			
+			DIVIDE (
+			    [Total Revenue],
+			    CALCULATE (
+			        [Total Revenue],
+			        REMOVEFILTERS ( dim_product ),
+			        REMOVEFILTERS ( dim_category )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 06 Rankings
+		lineageTag: 659963e3-c31e-42b2-981a-cbd45dc5c586
+
+	measure 'Product Revenue Rank' =
+			
+			RANKX (
+			    ALLSELECTED ( dim_product[product_id] ),
+			    [Total Revenue],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		displayFolder: 06 Rankings
+		lineageTag: e17cb180-eedd-4d7f-88b9-df6f2583ce9b
+
+	measure 'Category Revenue Rank' =
+			
+			RANKX (
+			    ALLSELECTED ( dim_category[product_category_name_english] ),
+			    [Total Revenue],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		displayFolder: 06 Rankings
+		lineageTag: 55f8d464-d40b-4005-9d22-53e1134f1fda
+
+	measure 'Seller Revenue Rank' =
+			
+			RANKX (
+			    ALLSELECTED ( dim_seller[seller_id] ),
+			    [Total Revenue],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		displayFolder: 06 Rankings
+		lineageTag: 792eed17-8659-4e20-b74c-a622bbd90b54
+
+	measure 'Seller Revenue Contribution %' =
+			
+			DIVIDE (
+			    [Total Revenue],
+			    CALCULATE (
+			        [Total Revenue],
+			        REMOVEFILTERS ( dim_seller )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 06 Rankings
+		lineageTag: 8bf645da-21fb-4b65-b229-f69b882ae465
+
+	measure 'Seller Orders' =
+			
+			DISTINCTCOUNT ( fact_order_item[order_id] )
+		formatString: 0
+		displayFolder: 06 Rankings
+		lineageTag: cf252b37-364d-4f40-93cb-a43330423e6e
+
+	measure 'Seller Revenue per Order' =
+			
+			DIVIDE (
+			    [Total Revenue],
+			    [Seller Orders]
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 06 Rankings
+		lineageTag: ec53deeb-e1be-41eb-9f7e-e79530c52099
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Average Payment per Order' =
+			
+			DIVIDE (
+			    [Total Payment Value],
+			    DISTINCTCOUNT ( fact_payment[order_id] )
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 03 Payment
+		lineageTag: 17d68c31-8359-470c-92ee-3e0963542447
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Payment Records' =
+			
+			COUNTROWS ( fact_payment )
+		formatString: 0
+		displayFolder: 03 Payment
+		lineageTag: 1c80da8e-6b9d-4a44-8ce2-6160ce26f58d
+
+	measure 'Payment Orders' =
+			
+			DISTINCTCOUNT ( fact_payment[order_id] )
+		formatString: 0
+		displayFolder: 03 Payment
+		lineageTag: 8398b09e-cdfc-444c-9e40-af4512e90d66
+
+	measure 'Average Payment Record Value' =
+			
+			DIVIDE (
+			    [Total Payment Value],
+			    [Total Payment Records]
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 03 Payment
+		lineageTag: e76d3c23-7c15-421c-91d5-a94dde342f76
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Order Value' =
+			
+			[Total Revenue] + [Total Freight]
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: c516e4b3-e1e3-4617-b4ce-7fc4961937cd
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Previous Month Reviews' =
+			
+			CALCULATE (
+			    [Total Reviews],
+			    DATEADD (
+			        dim_review_date[date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: 0
+		displayFolder: 04 Reviews
+		lineageTag: 9772acd7-5a18-4847-aa5d-be7eb6ab42d8
+
+	measure 'Reviews Change MoM' =
+			
+			[Total Reviews] - [Previous Month Reviews]
+		formatString: 0
+		displayFolder: 04 Reviews
+		lineageTag: 39f12f1a-1470-47ff-8f04-445a0a7fdeab
+
+	measure 'Reviews Growth MoM' =
+			
+			DIVIDE (
+			    [Reviews Change MoM],
+			    [Previous Month Reviews]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Reviews
+		lineageTag: b31605e0-d4d5-4e43-8e0f-a4c46f1aaf2d
+
+	measure 'Average Review Score' =
+			
+			AVERAGE ( fact_review[review_score] )
+		formatString: 0.00
+		displayFolder: 04 Reviews
+		lineageTag: 479fbcaa-660d-40fb-9de1-15c79c10f3ad
+
+	measure 'Previous Month Average Review Score' =
+			
+			CALCULATE (
+			    AVERAGE ( fact_review[review_score] ),
+			    DATEADD (
+			        dim_review_date[date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: 0.00
+		displayFolder: 04 Reviews
+		lineageTag: 91dccaf6-4aab-4a2a-8e7e-decc5d70ce38
+
+	measure 'Review Score Change MoM' =
+			
+			IF (
+			    ISINSCOPE ( dim_review_date[month_name] ),
+			    [Average Review Score] - [Previous Month Average Review Score],
+			    BLANK ()
+			)
+		formatString: 0.00
+		displayFolder: 04 Reviews
+		lineageTag: efff7a37-0fe8-4d3c-bcb7-3f8ccaf1d8de
+
+	measure 'Previous Month Low-Rating Review Rate' = CALCULATE ( [Low-Rating Review Rate], DATEADD ( dim_review_date[date], -1, MONTH ) )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Reviews
+		lineageTag: 86019270-8981-42d5-ad95-c2ea576d41d7
+
+	measure 'Low-Rating Review Rate Change MoM' =
+			
+			IF (
+			    ISINSCOPE ( dim_review_date[month_name] ),
+			    [Low-Rating Review Rate]
+			        - CALCULATE (
+			            [Low-Rating Review Rate],
+			            DATEADD ( dim_review_date[date], -1, MONTH )
+			        ),
+			    BLANK ()
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Reviews
+		lineageTag: 8a2d6e44-aafc-42a6-ab3f-c98ddaf2af00
+
+	measure 'Previous Month Review Text Coverage' = CALCULATE ( [Review Text Coverage], DATEADD ( dim_review_date[date], -1, MONTH ) )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Reviews
+		lineageTag: 05fa3113-63df-427d-8f7d-4d8c9d5026f2
+
+	measure 'Review Text Coverage Change MoM' =
+			
+			VAR PreviousMonthCoverage =
+			    CALCULATE (
+			        [Review Text Coverage],
+			        DATEADD ( dim_review_date[date], -1, MONTH )
+			    )
+			RETURN
+			    IF (
+			        ISINSCOPE ( dim_review_date[month_name] )
+			            && NOT ( ISBLANK ( PreviousMonthCoverage ) ),
+			        [Review Text Coverage] - PreviousMonthCoverage,
+			        BLANK ()
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Reviews
+		lineageTag: 30a6011d-f529-4164-8030-543adad171d0
+
+	measure 'Review Count Change MoM' =
+			
+			VAR PreviousCount =
+			    CALCULATE (
+			        COUNTROWS ( fact_review ),
+			        DATEADD ( dim_review_date[date], -1, MONTH )
+			    )
+			RETURN
+			    IF (
+			        ISINSCOPE ( dim_review_date[month_name] )
+			            && NOT ( ISBLANK ( PreviousCount ) ),
+			        COUNTROWS ( fact_review ) - PreviousCount,
+			        BLANK ()
+			    )
+		formatString: 0
+		displayFolder: 04 Reviews
+		lineageTag: d72f19fc-2e5c-4a65-88d8-008fda385626
+
+	measure 'Review Count Growth MoM' =
+			
+			VAR CurrentCount =
+			    COUNTROWS ( fact_review )
+			VAR PreviousCount =
+			    CALCULATE (
+			        COUNTROWS ( fact_review ),
+			        DATEADD (
+			            dim_review_date[date],
+			            -1,
+			            MONTH
+			        )
+			    )
+			RETURN
+			    IF (
+			        ISINSCOPE ( dim_review_date[month_name] )
+			            && PreviousCount > 0,
+			        DIVIDE (
+			            CurrentCount - PreviousCount,
+			            PreviousCount
+			        ),
+			        BLANK ()
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Reviews
+		lineageTag: 1844d3c6-2b4f-4288-b1b2-6ee0527add58
+
+	measure 'Product Mart Revenue' =
+			
+			SUM ( mart_product_performance_daily[revenue] )
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 05 Product Mart
+		lineageTag: 85f75ff8-abdf-4fca-92d3-b949ce7d25e3
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Product Mart Item Lines' =
+			
+			SUM ( mart_product_performance_daily[item_line_count] )
+		formatString: 0
+		displayFolder: 05 Product Mart
+		lineageTag: 5301471f-41d3-4230-98db-a235a5921669
+
+	measure 'Product Mart Freight' =
+			
+			SUM ( mart_product_performance_daily[freight_value] )
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 05 Product Mart
+		lineageTag: 586d3579-e65b-4170-9fbd-30fdf938f9db
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Product Mart Orders' =
+			
+			SUM ( mart_product_performance_daily[order_count] )
+		formatString: 0
+		displayFolder: 05 Product Mart
+		lineageTag: c01e5287-05c4-4c2a-b082-ebadc7e360ee
+
+	measure 'Product Mart Average Order Value' =
+			
+			DIVIDE (
+			    [Product Mart Revenue],
+			    [Product Mart Orders],
+			    0
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 05 Product Mart
+		lineageTag: af73dc6f-60e8-489d-8a4a-31d9b8e58e91
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Product Mart Revenue per Item Line' =
+			
+			DIVIDE (
+			    [Product Mart Revenue],
+			    [Product Mart Item Lines],
+			    0
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 05 Product Mart
+		lineageTag: 28703731-a962-44d0-8d52-49e70a9e63a5
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Product Mart Revenue Contribution %' =
+			
+			DIVIDE (
+			    [Product Mart Revenue],
+			    CALCULATE (
+			        [Product Mart Revenue],
+			        REMOVEFILTERS ( dim_product ),
+			        REMOVEFILTERS ( dim_category )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 05 Product Mart
+		lineageTag: 78eeb651-9e83-4c4c-a43e-aab8721d30ff
+
+	measure 'Product Mart Revenue Rank' =
+			
+			RANKX (
+			    ALLSELECTED ( dim_product[product_id] ),
+			    [Product Mart Revenue],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		displayFolder: 05 Product Mart
+		lineageTag: 70a65013-8a82-4645-a4d9-d5dc986d0487
+
+	measure 'Item Revenue per Order' = DIVIDE ( [Total Revenue], [Orders with Item Lines] )
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: 43bb810f-d1dc-5064-b490-9d3cbb7712e7
+
+	measure 'Customers with Item Lines' = CALCULATE ( [Total Customers], KEEPFILTERS ( TREATAS ( VALUES ( fact_order_item[order_id] ), fact_order[order_id] ) ) )
+		formatString: #,0
+		displayFolder: 01 Sales KPIs
+		lineageTag: 886e2ebf-5b50-54a4-8caa-1b6a186ba83b
+
+	measure 'Item Revenue per Customer' = DIVIDE ( [Total Revenue], [Customers with Item Lines] )
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		displayFolder: 01 Sales KPIs
+		lineageTag: 23589f9c-9336-5664-8064-91bd14c31387
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45105987-8e7a-4133-b663-e938459f8171
+		summarizeBy: sum
+		sourceColumn: Placeholder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measures (2)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Placeholder = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Placeholder", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,453 @@
+table mart_product_performance_daily
+	lineageTag: 7faa31da-183d-4211-ac90-8ae0a25f8d3b
+
+	measure 'Product Revenue Growth MoM' =
+			
+			VAR CurrentMonthStart =
+			    SELECTEDVALUE ( dim_date[Month Year] )
+			VAR PriorMonthStart =
+			    EDATE ( CurrentMonthStart, -1 )
+			VAR CurrentMonthRevenue =
+			    CALCULATE (
+			        [Product Mart Revenue],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[Month Year] = CurrentMonthStart
+			    )
+			VAR PriorMonthRevenue =
+			    CALCULATE (
+			        [Product Mart Revenue],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[Month Year] = PriorMonthStart
+			    )
+			RETURN
+			IF (
+			    ISBLANK ( CurrentMonthStart )
+			        || ISBLANK ( PriorMonthRevenue )
+			        || PriorMonthRevenue = 0,
+			    BLANK (),
+			    DIVIDE (
+			        CurrentMonthRevenue - PriorMonthRevenue,
+			        PriorMonthRevenue
+			    )
+			)
+		lineageTag: 9fe1371e-51ef-4a61-ae70-da4546b393a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Product Mart Prior Month Revenue' =
+			
+			VAR CurrentMonthStart =
+			    SELECTEDVALUE ( dim_date[Month Year] )
+			VAR PriorMonthStart =
+			    EDATE ( CurrentMonthStart, -1 )
+			RETURN
+			CALCULATE (
+			    [Product Mart Revenue],
+			    REMOVEFILTERS ( dim_date ),
+			    dim_date[Month Year] = PriorMonthStart
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 7689685a-7069-4b45-b5eb-a92000d728ce
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Product Revenue Change MoM' =
+			
+			VAR CurrentMonthStart =
+			    SELECTEDVALUE ( dim_date[Month Year] )
+			VAR PriorMonthStart =
+			    EDATE ( CurrentMonthStart, -1 )
+			VAR CurrentMonthRevenue =
+			    CALCULATE (
+			        [Product Mart Revenue],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[Month Year] = CurrentMonthStart
+			    )
+			VAR PriorMonthRevenue =
+			    CALCULATE (
+			        [Product Mart Revenue],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[Month Year] = PriorMonthStart
+			    )
+			RETURN
+			IF (
+			    ISBLANK ( CurrentMonthStart )
+			        || ISBLANK ( PriorMonthRevenue ),
+			    BLANK (),
+			    CurrentMonthRevenue - PriorMonthRevenue
+			)
+		lineageTag: 2ded183b-ca57-4f1c-9515-e714c8f9a31e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Product Mart Freight-to-Revenue Ratio' =
+			
+			DIVIDE (
+			    [Product Mart Freight],
+			    [Product Mart Revenue],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3f89d211-7c5f-40ec-99e4-98fff0add7c5
+
+	measure 'Product Mart Item Lines per Order' =
+			
+			DIVIDE (
+			    [Product Mart Item Lines],
+			    [Product Mart Orders],
+			    0
+			)
+		formatString: 0.00
+		lineageTag: a9e124b9-935d-41d4-8a74-9818d2d1273b
+
+	measure 'Product Revenue Rolling 30D' =
+			
+			VAR CurrentDate =
+			    MAX ( dim_date[date] )
+			VAR LastMartDate =
+			    CALCULATE (
+			        MAX ( mart_product_performance_daily[date] ),
+			        REMOVEFILTERS ( mart_product_performance_daily )
+			    )
+			RETURN
+			IF (
+			    CurrentDate > LastMartDate,
+			    BLANK (),
+			    CALCULATE (
+			        [Product Mart Revenue],
+			        DATESINPERIOD (
+			            dim_date[date],
+			            CurrentDate,
+			            -30,
+			            DAY
+			        )
+			    )
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 04226c1c-754a-4853-bc50-563c066bf2d0
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Product Revenue Rolling 30D Change' =
+			
+			VAR CurrentDate =
+			    MAX ( dim_date[date] )
+			VAR LastMartDate =
+			    CALCULATE (
+			        MAX ( mart_product_performance_daily[date] ),
+			        REMOVEFILTERS ( mart_product_performance_daily )
+			    )
+			VAR Current30D =
+			    CALCULATE (
+			        [Product Mart Revenue],
+			        DATESINPERIOD (
+			            dim_date[date],
+			            CurrentDate,
+			            -30,
+			            DAY
+			        )
+			    )
+			VAR Previous30D =
+			    CALCULATE (
+			        [Product Mart Revenue],
+			        DATESINPERIOD (
+			            dim_date[date],
+			            CurrentDate - 30,
+			            -30,
+			            DAY
+			        )
+			    )
+			RETURN
+			IF (
+			    CurrentDate > LastMartDate
+			        || ISBLANK ( Previous30D ),
+			    BLANK (),
+			    Current30D - Previous30D
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 075a1b8f-1d92-420c-9a24-895101374613
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Product Revenue Daily Volatility' =
+			VAR DaysWithRevenue = FILTER ( VALUES ( dim_date[date] ), NOT ISBLANK ( [Product Mart Revenue] ) )
+			RETURN IF ( COUNTROWS ( DaysWithRevenue ) >= 2, STDEVX.P ( DaysWithRevenue, [Product Mart Revenue] ) )
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 2d013e0f-fcd4-4b86-934b-3065c34fec96
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Product Revenue Acceleration' =
+			
+			VAR CurrentMonthStart =
+			    SELECTEDVALUE ( dim_date[Month Year] )
+			VAR CurrentChange =
+			    [Product Revenue Change MoM]
+			VAR PriorMonthStart =
+			    EDATE ( CurrentMonthStart, -1 )
+			VAR PriorChange =
+			    CALCULATE (
+			        [Product Revenue Change MoM],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[Month Year] = PriorMonthStart
+			    )
+			RETURN
+			IF (
+			    ISBLANK ( CurrentMonthStart )
+			        || ISBLANK ( PriorChange ),
+			    BLANK (),
+			    CurrentChange - PriorChange
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 02996f17-a89f-49c0-9ca4-375d4f83b087
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Product Revenue Decline Flag' =
+			
+			VAR CurrentMonthStart =
+			    SELECTEDVALUE ( dim_date[Month Year] )
+			VAR LastMartDate =
+			    CALCULATE (
+			        MAX ( mart_product_performance_daily[date] ),
+			        REMOVEFILTERS ( mart_product_performance_daily )
+			    )
+			VAR CurrentRevenue =
+			    [Product Mart Revenue]
+			VAR PriorMonthStart =
+			    EDATE ( CurrentMonthStart, -1 )
+			VAR PriorRevenue =
+			    CALCULATE (
+			        [Product Mart Revenue],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[Month Year] = PriorMonthStart
+			    )
+			RETURN
+			IF (
+			    ISBLANK ( CurrentMonthStart )
+			        || CurrentMonthStart > EOMONTH ( LastMartDate, 0 )
+			        || ISBLANK ( PriorRevenue ),
+			    BLANK (),
+			    IF ( CurrentRevenue < PriorRevenue, 1, 0 )
+			)
+		formatString: 0
+		lineageTag: 8ee97bda-4911-4c17-9677-be3dc2f10671
+
+	measure 'Product Revenue Decline Streak' =
+			
+			VAR CurrentMonth =
+			    SELECTEDVALUE ( dim_date[Month Year] )
+			VAR MonthsUpToCurrent =
+			    FILTER (
+			        ALL ( dim_date[Month Year] ),
+			        dim_date[Month Year] <= CurrentMonth
+			    )
+			VAR DeclineMonths =
+			    ADDCOLUMNS (
+			        MonthsUpToCurrent,
+			        "__DeclineFlag",
+			            CALCULATE ( [Product Revenue Decline Flag] )
+			    )
+			VAR LastNonDeclineMonth =
+			    MAXX (
+			        FILTER (
+			            DeclineMonths,
+			            [__DeclineFlag] = 0
+			        ),
+			        dim_date[Month Year]
+			    )
+			RETURN
+			IF (
+			    ISBLANK ( CurrentMonth ),
+			    BLANK (),
+			    COUNTROWS (
+			        FILTER (
+			            DeclineMonths,
+			            dim_date[Month Year] > LastNonDeclineMonth
+			                && [__DeclineFlag] = 1
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: aaea1b0f-3ae0-475e-a7b1-2947daa35050
+
+	measure 'Current Product Revenue Decline Streak' =
+			
+			VAR LastMartDate =
+			    CALCULATE (
+			        MAX ( mart_product_performance_daily[date] ),
+			        REMOVEFILTERS ( mart_product_performance_daily )
+			    )
+			VAR LastMonthStart =
+			    DATE (
+			        YEAR ( LastMartDate ),
+			        MONTH ( LastMartDate ),
+			        1
+			    )
+			RETURN
+			CALCULATE (
+			    [Product Revenue Decline Streak],
+			    REMOVEFILTERS ( dim_date ),
+			    dim_date[Month Year] = LastMonthStart
+			)
+		formatString: 0
+		lineageTag: 63d8c85c-e948-497f-a74a-bb62e6e4c7b7
+
+	measure 'Current Product Revenue Change MoM' =
+			
+			VAR LastMartDate =
+			    CALCULATE (
+			        MAX ( mart_product_performance_daily[date] ),
+			        REMOVEFILTERS ( mart_product_performance_daily )
+			    )
+			VAR LastMonthStart =
+			    DATE (
+			        YEAR ( LastMartDate ),
+			        MONTH ( LastMartDate ),
+			        1
+			    )
+			RETURN
+			CALCULATE (
+			    [Product Revenue Change MoM],
+			    REMOVEFILTERS ( dim_date ),
+			    dim_date[Month Year] = LastMonthStart
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 38d2559a-e84a-4fac-a3d5-a0842fcf51b9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Latest Product Revenue' =
+			
+			VAR LastMartDate =
+			    CALCULATE (
+			        MAX ( mart_product_performance_daily[date] ),
+			        REMOVEFILTERS ( mart_product_performance_daily )
+			    )
+			VAR LastMonthStart =
+			    DATE (
+			        YEAR ( LastMartDate ),
+			        MONTH ( LastMartDate ),
+			        1
+			    )
+			RETURN
+			CALCULATE (
+			    [Product Mart Revenue],
+			    REMOVEFILTERS ( dim_date ),
+			    dim_date[Month Year] = LastMonthStart
+			)
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 3fb06da9-07fb-4594-ab95-8c0c6d63261a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 148c9117-b238-432d-825e-816b60dfeb82
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: bd1c38e5-52ee-4041-9112-15559e32bb9b
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: 988922b1-fd93-4230-8392-698b917a00f6
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: dce11a68-0f73-4183-9df6-18fdfe810a35
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 788ccae0-326c-43fe-8419-8fb1b543d256
+		summarizeBy: sum
+		sourceColumn: item_line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a9c17d1-13fb-4c51-8655-fbf10bfbc62b
+		summarizeBy: sum
+		sourceColumn: order_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_count
+		dataType: int64
+		formatString: 0
+		lineageTag: c35c416e-1fab-4eb6-b34a-19feab282533
+		summarizeBy: none
+		sourceColumn: customer_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: 4b9a6768-5a39-464e-a86b-5fcaa5edd6f8
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: d197df88-7b6c-4753-acee-2b60d66c8527
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_merchandise_value
+		dataType: double
+		lineageTag: 8b535267-57fe-4004-bd7d-a1201afbf3fd
+		summarizeBy: sum
+		sourceColumn: gross_merchandise_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_item_price
+		dataType: double
+		lineageTag: 65ad3e44-882c-4da9-951e-7e183482ad06
+		summarizeBy: none
+		sourceColumn: avg_item_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition mart_product_performance_daily = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ProjectRoot & "\data\processed\marts\mart_product_performance_daily.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
